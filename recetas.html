@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recetas y agua Ultra Hardcore</title>
+<meta name="claude:search" content="Guía de consulta del mod Ultra Hardcore para Minecraft: todas las recetas de fabricación con su cuadrícula de 3×3, herrería y hornos, los métodos para purificar el agua y los beneficios de cada conjunto de armadura. Muestra el riesgo de enfermar de cada fuente de agua y cuánto hidrata cada forma de beber. Tiene buscador y enlaces por categoría, con casillas al estilo del inventario del juego.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#15171b);--ink:light-dark(#1d1b17,#ecebe7);--soft:light-dark(#5d584f,#a9a8a2);--card:light-dark(#ffffff,#1f2228);--line:light-dark(#d9d3c7,#2f333b);--water:#1f6fd1;--deep:light-dark(#0f3f7a,#0b2647);--slot:light-dark(#8b8b8b,#3a3d44);--slotin:light-dark(#c6c6c6,#555a63);--warn:#d8432b;--ok:#2e9e5b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Pixelify Sans",Rubik,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:8px}
+h3{font-size:20px}
+p{margin:.4em 0;max-width:70ch}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--deep);color:#eef6ff}
+.hero p{color:#cfe2fb}
+.hero .lead{font-size:18px;margin:12px 0 28px}
+.two{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.panel{background:rgba(255,255,255,.07);border-radius:10px;padding:20px}
+.panel h3{margin-bottom:12px;color:#fff}
+.src{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:4px 14px;align-items:center;padding:9px 0;border-top:1px solid rgba(255,255,255,.12)}
+.src b{display:block;color:#fff}
+.src small{display:block;color:#a9c6ea;font-size:13px}
+.bar{height:12px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:6px}
+.nums{font-size:13px;color:#cfe2fb;margin-top:3px}
+.steps{display:grid;gap:12px}
+.step{background:#fff;color:#102641;border-radius:10px;padding:16px 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start}
+.step .ic{width:52px;height:52px;border-radius:8px;display:grid;place-items:center}
+.step h3{font-size:19px;margin-bottom:4px}
+.step p{margin:0;font-size:15px;color:#2c4260}
+.tag{display:inline-block;font-size:13px;font-weight:500;border-radius:5px;padding:1px 8px;margin:4px 6px 0 0;background:#e3eefb;color:#0f3f7a}
+.drink{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.5em;gap:8px 12px;align-items:center;margin-top:10px}
+.drink .bar{height:16px;background:light-dark(#e6e1d6,#2a2e35)}
+.drink .bar i{background:var(--water)}
+.drink span:last-child{font-weight:700;text-align:right}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:22px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.note h3{font-size:18px;margin-bottom:6px}
+.note p{font-size:15px;margin:0}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:10px;align-items:center;padding:10px max(5vw,16px);flex-wrap:wrap}
+nav .scroll{display:flex;gap:6px;flex:1 1 420px;overflow-x:auto}
+nav .scroll a{flex:none}
+nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:9px 12px;border-radius:7px;white-space:nowrap}
+nav a:hover,nav a:focus-visible{background:var(--line);outline:none}
+#q{font:16px Rubik,sans-serif;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);flex:1 1 220px;min-height:44px}
+#q:focus-visible{outline:2px solid var(--water);outline-offset:1px}
+section.cat{border-bottom:1px solid var(--line)}
+.cat>.wrap>p{color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;margin-top:20px}
+.rc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.rc h3{font-family:Rubik,sans-serif;font-size:17px;font-weight:700}
+.rc .kind{font-size:13px;color:var(--soft)}
+.craft{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.g3{display:grid;grid-template-columns:repeat(3,44px);gap:3px;background:var(--slot);padding:4px;border-radius:4px}
+.s{width:44px;height:44px;background:var(--slotin);box-shadow:inset 2px 2px 0 rgba(0,0,0,.28),inset -2px -2px 0 rgba(255,255,255,.35);display:grid;place-items:center;font:700 16px "Pixelify Sans",sans-serif;color:#fff;text-shadow:1px 1px 0 rgba(0,0,0,.6)}
+.s.f{box-shadow:inset 0 0 0 3px rgba(0,0,0,.18)}
+.arrow{font:700 26px "Pixelify Sans",sans-serif;color:var(--soft)}
+.out{display:flex;align-items:center;gap:8px;font-weight:700}
+.out .s{width:52px;height:52px;font-size:15px}
+.key{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:15px}
+.key li{display:flex;gap:8px;align-items:center}
+.key .s{width:26px;height:26px;font-size:13px;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:6px;padding:4px 8px 4px 4px;font-size:15px}
+.chip .s{width:26px;height:26px;font-size:13px}
+.hint{font-size:15px;color:var(--soft);margin:0}
+.tbl{overflow-x:auto;margin-top:18px}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;background:light-dark(#ebe6db,#25282e)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+.empty{display:none;padding:30px 0;color:var(--soft)}
+footer{color:var(--soft);font-size:14px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band hero">
+<div class="wrap">
+<h1>Agua segura y recetas de Ultra Hardcore</h1>
+<p class="lead">El agua de lluvia es la única que se puede beber sin riesgo. Cualquier otra se vuelve segura hirviéndola en la cantimplora o cocinando la botella.</p>
+<div class="two">
+<div class="panel">
+<h3>Riesgo de cada fuente, por trago</h3>
+<div id="sources"></div>
+<p class="nums" style="margin-top:10px">Barra roja: probabilidad de intoxicación. Barra ámbar: probabilidad de contraer parásitos. Son valores base: se multiplican por la dificultad y por <code>waterRiskMultiplier</code> de <code>server.json</code>.</p>
+</div>
+<div class="steps" id="methods"></div>
+</div>
+</div>
+</header>
+
+<nav aria-label="Secciones"><div class="wrap">
+<div class="scroll"><a href="./">&larr; Guías</a><a href="#agua">Beber</a><a href="#medicina">Medicina</a><a href="#armaduras">Armaduras</a><a href="#armas">Armas y herramientas</a><a href="#mejoras">Módulos y forros</a><a href="#materiales">Materiales</a></div>
+<input id="q" type="search" placeholder="Buscar objeto o ingrediente" aria-label="Buscar objeto o ingrediente">
+</div></nav>
+
+<section class="band cat" id="agua"><div class="wrap">
+<h2>Cuánto hidrata cada forma de beber</h2>
+<p>La sed va de 0 a 100 y baja unos 35 puntos por día de juego en reposo. Correr, nadar, el calor y el Nether la aceleran.</p>
+<div id="drinks"></div>
+<div class="notes">
+<div class="note"><h3>Al mezclar, manda la peor</h3><p>Si llenas la cantimplora con agua de río y luego de pantano, toda queda como agua de pantano. Hiérvela antes de beber.</p></div>
+<div class="note"><h3>Ver la calidad</h3><p>La cantimplora y las botellas muestran la calidad del agua en su texto emergente. Con la habilidad <b>Ojo para el agua</b>, agachado y mirando el agua ves su calidad, y cada rango quita un 25 % del riesgo (hasta 3 rangos).</p></div>
+<div class="note"><h3>Si ya enfermaste</h3><p>Para la intoxicación, <b>carbón activado</b>: reduce a la mitad lo que queda. Para los parásitos, <b>antiparasitario</b>: dos dosis si están avanzados. Los parásitos tardan unos minutos en dar síntomas.</p></div>
+<div class="note"><h3>Agua de mar</h3><p>No hidrata: quita 6 puntos de sed y te deshidrata. Hervida en la cantimplora o cocinada en botella sí se puede beber.</p></div>
+</div>
+<div class="grid" id="g-agua"></div>
+</div></section>
+
+<section class="band cat" id="medicina"><div class="wrap">
+<h2>Medicina</h2>
+<p>Las infusiones y el tónico necesitan agua purificada. Al usarlos se recupera la botella.</p>
+<div class="grid" id="g-medicina"></div>
+</div></section>
+
+<section class="band cat" id="armaduras"><div class="wrap">
+<h2>Armaduras</h2>
+<p>Los cuatro primeros conjuntos se fabrican en la mesa con la forma de vanilla y el material especial en el centro. La de superviviente se hace en la mesa de herrería sobre netherita.</p>
+<div class="tbl"><table class="stack"><thead><tr><th>Conjunto</th><th>Defensa total</th><th>Efecto de cada pieza</th><th>Para qué sirve</th></tr></thead><tbody>
+<tr><td><b>Explorador</b></td><td>12 (como la malla)</td><td>+3 % de velocidad, −10 % de daño por caída, −5 % de congelación, abriga y refresca</td><td>Viajar y explorar</td></tr>
+<tr><td><b>Médica</b></td><td>9</td><td>−8 % de riesgo de infección y enfermedad, +8 % de curación, algo de abrigo</td><td>Cuando estás herido o enfermo</td></tr>
+<tr><td><b>Cazador</b></td><td>15 (como el hierro)</td><td>+5 % de daño a hostiles (+8 % a especiales, variantes y acechadores), −6 % de visibilidad</td><td>Combate y caza de enemigos especiales</td></tr>
+<tr><td><b>Expedición</b></td><td>19</td><td>−8 % de daño por explosión, −5 % por caída, abrigo</td><td>Creepers, zapadores y zonas peligrosas</td></tr>
+<tr><td><b>Superviviente</b></td><td>22, dureza 3,5 (más que la netherita)</td><td>−8 % de daño por fuego, −10 % de congelación, gran aislamiento térmico; no arde en lava</td><td>Equipo final: Nether y climas extremos</td></tr>
+</tbody></table></div>
+<div class="notes">
+<div class="note"><h3>Los efectos se suman por pieza</h3><p>No hay un salto extra al completar el conjunto: el explorador completo da +12 % de velocidad. Puedes mezclar piezas de conjuntos distintos.</p></div>
+<div class="note"><h3>Topes</h3><p>La velocidad, sumando el explorador y el módulo de muelles, no pasa de +15 %. El riesgo de infección, con la armadura médica y el módulo antiséptico, nunca baja de la mitad.</p></div>
+<div class="note"><h3>Camino de progresión</h3><p>Explorador y médica salen del Overworld. Cazador pide sobrevivir a invasiones y expedición, completar Trial Chambers. Superviviente necesita ciudades antiguas, el Nether y el End: 4 placas y 4 escamas para el conjunto.</p></div>
+<div class="note"><h3>Reparación</h3><p>En el yunque: explorador con seda de araña, médica con lana, cazador con colmillo de trofeo, expedición con aleación o lingote meteórico, y superviviente con escama del vacío o lingote meteórico.</p></div>
+</div>
+<div class="grid" id="g-armaduras"></div>
+</div></section>
+
+<section class="band cat" id="armas"><div class="wrap">
+<h2>Armas y herramientas</h2>
+<div class="grid" id="g-armas"></div>
+</div></section>
+
+<section class="band cat" id="mejoras"><div class="wrap">
+<h2>Módulos y forros</h2>
+<p>Se instalan combinándolos con el objeto en la mesa de fabricación. Cada objeto tiene de 1 a 3 huecos según su calidad, y no admite dos módulos iguales.</p>
+<div class="grid" id="g-mejoras"></div>
+</div></section>
+
+<section class="band cat" id="materiales"><div class="wrap">
+<h2>Materiales y construcción</h2>
+<div class="grid" id="g-materiales"></div>
+<div class="notes" id="where"></div>
+</div></section>
+
+<p class="band empty" id="none">Ninguna receta coincide con la búsqueda.</p>
+
+<footer class="band"><div class="wrap">Datos sacados de las recetas y del código del mod Ultra Hardcore 0.1.0 (Minecraft 1.21.11).</div></footer>
+
+<script>
+{
+const N={
+stick:['Palo','#8a6a3c'],iron_ingot:['Lingote de hierro','#9aa3ad'],iron_block:['Bloque de hierro','#7d868f'],gold_ingot:['Lingote de oro','#d9a91e'],leather:['Cuero','#9a5a2c'],string:['Cuerda','#b9b4a6'],
+paper:['Papel','#c9c2ae'],book:['Libro','#7b4a26'],flint:['Pedernal','#4b4b4f'],feather:['Pluma','#b8b8b8'],slime_ball:['Bola de slime','#5aae4c'],magma_cream:['Crema de magma','#d06a1c'],honeycomb:['Panal','#e0a020'],
+glass_bottle:['Botella de vidrio','#7fb3c9'],glass_pane:['Panel de vidrio','#8dbccf'],charcoal:['Carbón vegetal','#3a3330'],bone_meal:['Polvo de hueso','#bdb8a8'],sugar:['Azúcar','#c8c8c8'],
+brown_mushroom:['Champiñón marrón','#8d6748'],red_mushroom:['Champiñón rojo','#c23a2e'],glistering_melon_slice:['Rodaja de sandía reluciente','#d4a62a'],fermented_spider_eye:['Ojo de araña fermentado','#8e3c4e'],
+pumpkin_seeds:['Semillas de calabaza','#c9b26a'],dried_kelp:['Alga seca','#4a5a32'],glow_berries:['Bayas luminosas','#e09a2a'],oxeye_daisy:['Margarita','#cfc9a0'],fern:['Helecho','#4f8a3a'],dandelion:['Diente de león','#d9c12a'],poppy:['Amapola','#c4302b'],
+tripwire_hook:['Gancho de cuerda','#8a7a5a'],stone_bricks:['Ladrillos de piedra','#7c7c7c'],
+wool:['Cualquier lana','#d8d8d8'],wool_carpets:['Cualquier alfombra','#c9b8a2'],small_flowers:['Cualquier flor pequeña','#c86aa0'],leaves:['Cualquier hoja','#3f7a2c'],
+water_bottle:['Botella de agua','#3f76c9'],netherite_helmet:['Casco de netherita','#4a4044'],netherite_chestplate:['Peto de netherita','#4a4044'],netherite_leggings:['Grebas de netherita','#4a4044'],netherite_boots:['Botas de netherita','#4a4044'],
+gunpowder:['Pólvora','#5c5c5c'],
+rag:['Trapo','#b5a58a'],bandage:['Venda','#e7e2d6'],sterile_bandage:['Venda estéril','#f0f0f0'],antiseptic:['Antiséptico','#5f9fd0'],splint:['Férula','#a8854f'],painkillers:['Analgésicos','#e5e5e5'],antibiotics:['Antibióticos','#d8e47a'],
+herbal_poultice:['Cataplasma de hierbas','#6a9a3e'],medkit:['Botiquín','#c63c33'],canteen:['Cantimplora','#8b5a2b'],purified_water:['Agua purificada','#55a8f0'],activated_charcoal:['Carbón activado','#2b2b2b'],
+herbal_tea:['Infusión de hierbas','#8ab85a'],antiparasitic:['Antiparasitario','#9bbf6a'],calming_tea:['Infusión calmante','#e8dda0'],stabilizer_tonic:['Tónico estabilizador','#e0b84a'],sleep_tea:['Infusión de amapola','#c95a5a'],medical_guide:['Guía médica','#b84040'],
+wool_lining:['Forro de lana','#e4dfd2'],light_lining:['Forro ligero','#c9e0e8'],spider_silk:['Seda de araña','#dcdcdc'],hunter_fang:['Colmillo de trofeo','#e8dcc0'],trial_alloy:['Aleación de las pruebas','#c78a3a'],
+ancient_shard:['Fragmento antiguo','#2f6f74'],ember_core:['Núcleo ígneo','#e0541f'],void_scale:['Escama del vacío','#7a4fb0'],survivor_plating:['Placa de superviviente','#4f5a68'],
+meteoric_fragment:['Fragmento de meteorito','#5b4a66'],meteoric_ingot:['Lingote meteórico','#7a6a8a'],sulfur:['Azufre','#e3d23a'],reinforced_bricks:['Ladrillos reforzados','#6a6f75'],
+dagger:['Daga','#9aa3ad'],hunter_machete:['Machete de cazador','#9aa3ad'],sanctified_blade:['Hoja consagrada','#d9a91e'],war_hammer:['Martillo de guerra','#7d868f'],greatsword:['Mandoble','#c78a3a'],
+short_bow:['Arco corto','#8a6a3c'],longbow:['Arco largo','#8a6a3c'],heavy_crossbow:['Ballesta pesada','#6b5233'],alloy_pickaxe:['Pico de aleación','#c78a3a'],alloy_axe:['Hacha de aleación','#c78a3a'],alloy_shovel:['Pala de aleación','#c78a3a'],
+felling_axe:['Hacha de leñador','#7d868f'],mining_hammer:['Martillo de minero','#7d868f'],maintenance_kit:['Kit de mantenimiento','#9a5a2c'],
+mod_thermal:['Módulo: protección térmica','#d06a1c'],mod_filter:['Módulo: filtro de efectos','#2b2b2b'],mod_reinforced:['Módulo: refuerzo','#c78a3a'],mod_mobility:['Módulo: muelles','#5aae4c'],mod_combat:['Módulo: combate','#4b4b4f'],mod_antiseptic:['Módulo: tratamiento antiséptico','#5f9fd0'],
+armor_piece:['Pieza de armadura','#7d868f'],any_item:['Arma, herramienta o armadura','#7d868f'],any_module:['Módulo','#c78a3a'],any_lining:['Forro de lana o ligero','#e4dfd2']
+};
+const SETS=[['explorer','explorador','leather','spider_silk'],['medical','médico','wool','sterile_bandage'],['hunter','cazador','iron_ingot','hunter_fang'],['expedition','expedición','iron_ingot','trial_alloy']];
+const PIECES=[['helmet','Casco',['XYX','X X']],['chestplate','Peto',['X X','XYX','XXX']],['leggings','Grebas',['XYX','X X','X X']],['boots','Botas',['Y Y','X X']]];
+const R=[
+// agua
+{c:'agua',o:'canteen',p:[' S ','L L',' L '],k:{S:'string',L:'leather'},h:'4 tragos de 25. Se llena en ríos y lagos o con lluvia mirando al cielo, y se hierve usándola sobre una hoguera encendida.'},
+{c:'agua',o:'purified_water',t:'cook',i:'water_bottle',h:'Vale cualquier botella de agua, también la salada.'},
+// medicina
+{c:'medicina',o:'rag',n:3,s:['wool']},
+{c:'medicina',o:'rag',s:['string','string','string']},
+{c:'medicina',o:'bandage',n:2,s:['rag','rag','paper']},
+{c:'medicina',o:'antiseptic',s:['glass_bottle','fermented_spider_eye','sugar']},
+{c:'medicina',o:'sterile_bandage',n:2,s:['bandage','bandage','antiseptic']},
+{c:'medicina',o:'splint',p:['SRS'],k:{S:'stick',R:'rag'}},
+{c:'medicina',o:'painkillers',n:2,s:['paper','glow_berries','bone_meal']},
+{c:'medicina',o:'antibiotics',s:['glass_bottle','brown_mushroom','red_mushroom','glistering_melon_slice']},
+{c:'medicina',o:'herbal_poultice',s:['rag','small_flowers','leaves']},
+{c:'medicina',o:'medkit',s:['leather','sterile_bandage','sterile_bandage','antiseptic','painkillers','splint']},
+{c:'medicina',o:'activated_charcoal',n:2,s:['charcoal','charcoal','bone_meal'],h:'Trata la intoxicación por agua o comida.'},
+{c:'medicina',o:'antiparasitic',n:2,s:['pumpkin_seeds','pumpkin_seeds','pumpkin_seeds','dried_kelp','activated_charcoal']},
+{c:'medicina',o:'herbal_tea',s:['purified_water','fern','dandelion'],h:'Baja la fiebre.'},
+{c:'medicina',o:'calming_tea',s:['purified_water','oxeye_daisy','sugar']},
+{c:'medicina',o:'sleep_tea',s:['purified_water','poppy','honeycomb'],h:'Baja el insomnio y te deja sedado unos 5 minutos.'},
+{c:'medicina',o:'stabilizer_tonic',s:['purified_water','glistering_melon_slice','glow_berries']},
+{c:'medicina',o:'medical_guide',s:['book','rag','bone_meal']},
+// armas
+{c:'armas',o:'dagger',p:['I','#'],k:{I:'iron_ingot','#':'stick'}},
+{c:'armas',o:'hunter_machete',p:[' I','FI','# '],k:{I:'iron_ingot',F:'hunter_fang','#':'stick'}},
+{c:'armas',o:'sanctified_blade',p:[' G ','GSG',' # '],k:{G:'gold_ingot',S:'ancient_shard','#':'stick'}},
+{c:'armas',o:'greatsword',p:[' A ',' A ','I#I'],k:{A:'trial_alloy',I:'iron_ingot','#':'stick'}},
+{c:'armas',o:'war_hammer',p:['BIB',' # ',' # '],k:{B:'iron_block',I:'iron_ingot','#':'stick'}},
+{c:'armas',o:'short_bow',p:[' #S','# X',' #X'],k:{'#':'stick',S:'spider_silk',X:'string'}},
+{c:'armas',o:'longbow',p:['##X','F X','##X'],k:{'#':'stick',F:'hunter_fang',X:'string'}},
+{c:'armas',o:'heavy_crossbow',p:['IAI','X$X',' I '],k:{I:'iron_ingot',A:'trial_alloy',X:'string',$:'tripwire_hook'}},
+{c:'armas',o:'alloy_pickaxe',p:['AIA',' # ',' # '],k:{A:'trial_alloy',I:'iron_ingot','#':'stick'}},
+{c:'armas',o:'alloy_axe',p:['AI','A#',' #'],k:{A:'trial_alloy',I:'iron_ingot','#':'stick'}},
+{c:'armas',o:'alloy_shovel',p:['A','#','#'],k:{A:'trial_alloy','#':'stick'}},
+{c:'armas',o:'felling_axe',p:['BI','B#',' #'],k:{B:'iron_block',I:'iron_ingot','#':'stick'}},
+{c:'armas',o:'mining_hammer',p:['BBB',' # ',' # '],k:{B:'iron_block','#':'stick'}},
+{c:'armas',o:'maintenance_kit',n:2,s:['iron_ingot','leather','string','flint']},
+// mejoras
+{c:'mejoras',o:'mod_thermal',s:['wool','wool','magma_cream','spider_silk']},
+{c:'mejoras',o:'mod_filter',s:['activated_charcoal','activated_charcoal','glass_pane','iron_ingot'],h:'Acorta los efectos negativos que recibes. No filtra el agua.'},
+{c:'mejoras',o:'mod_reinforced',s:['trial_alloy','iron_ingot','iron_ingot','leather']},
+{c:'mejoras',o:'mod_mobility',s:['feather','feather','slime_ball','spider_silk']},
+{c:'mejoras',o:'mod_combat',s:['hunter_fang','flint','flint','iron_ingot']},
+{c:'mejoras',o:'mod_antiseptic',s:['sterile_bandage','activated_charcoal','honeycomb']},
+{c:'mejoras',o:'any_item',l:'Instalar un módulo',s:['any_item','any_module'],h:'El objeto conserva todo y gana el módulo. Una vez puesto no se quita.'},
+{c:'mejoras',o:'wool_lining',s:['wool','wool','wool','string'],h:'+2,5 °C de abrigo por pieza.'},
+{c:'mejoras',o:'light_lining',s:['wool_carpets','string','string','string'],h:'−1,25 °C con calor por pieza.'},
+{c:'mejoras',o:'armor_piece',l:'Forrar una pieza',s:['armor_piece','any_lining'],h:'Vale cualquier armadura, también de metal. Si ya tenía otro forro, se pierde.'},
+// materiales
+{c:'materiales',o:'meteoric_ingot',s:['meteoric_fragment','meteoric_fragment','meteoric_fragment','meteoric_fragment','iron_ingot']},
+{c:'materiales',o:'gunpowder',n:3,s:['sulfur','sulfur','charcoal']},
+{c:'materiales',o:'survivor_plating',s:['ancient_shard','ancient_shard','ember_core','ember_core','void_scale','trial_alloy','trial_alloy'],h:'Plantilla de herrería para la armadura de superviviente.'},
+{c:'materiales',o:'reinforced_bricks',n:5,p:['SIS','ISI','SIS'],k:{S:'stone_bricks',I:'iron_ingot'}}
+];
+for(const [id,name,x,y] of SETS)for(const [pc,pn,pat] of PIECES){N[id+'_'+pc]=[pn+' de '+name,N[y][1]];R.push({c:'armaduras',o:id+'_'+pc,p:pat,k:{X:x,Y:y}})}
+for(const [pc,pn] of PIECES){N['survivor_'+pc]=[pn+' de superviviente','#4f5a68'];R.push({c:'armaduras',o:'survivor_'+pc,t:'smith',m:['survivor_plating','netherite_'+pc,'void_scale']})}
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nm=id=>(N[id]||[id])[0];
+const col=id=>(N[id]||[0,'#777'])[1];
+const ab=id=>{const w=nm(id).replace(/^(Cualquier|Módulo:|Pieza de|Lingote de|Bloque de|Botella de|Rodaja de|Semillas de|Ojo de|Infusión de|Bola de)\s*/i,'').split(/\s+/);return (w[0][0]+(w[1]&&w[1].length>2?w[1][0]:(w[0][1]||''))).toUpperCase()};
+const slot=(id,txt,cls='')=>`<span class="s ${cls}" style="background:${col(id)}" title="${esc(nm(id))}">${esc(txt??ab(id))}</span>`;
+const outp=r=>`<span class="arrow" aria-hidden="true">→</span><span class="out">${slot(r.o)}${r.n?'×'+r.n:''}</span>`;
+const chips=ids=>{const m=new Map();for(const i of ids)m.set(i,(m.get(i)||0)+1);return `<div class="chips">${[...m].map(([i,c])=>`<span class="chip">${slot(i)}${c>1?c+' × ':''}${esc(nm(i))}</span>`).join('')}</div>`};
+function card(r){
+ let kind,body;
+ if(r.p){
+  kind='Mesa de fabricación, con forma';
+  const rows=r.p.map(x=>x.padEnd(3,' ')).concat(['   ','   ','   ']).slice(0,3);
+  const g=rows.map(x=>[...x].map(ch=>ch===' '?'<span class="s"></span>':slot(r.k[ch],ch==='#'?'P':ch==='$'?'G':ch,'f')).join('')).join('');
+  body=`<div class="craft"><div class="g3">${g}</div>${outp(r)}</div><ul class="key">${Object.entries(r.k).map(([ch,id])=>`<li>${slot(id,ch==='#'?'P':ch==='$'?'G':ch)}${esc(nm(id))}</li>`).join('')}</ul>`;
+ }else if(r.t==='cook'){
+  kind='Cocinado';
+  body=`<div class="craft"><span class="out">${slot(r.i)}</span>${outp(r)}</div><ul class="key"><li><b>Ahumador:</b>&nbsp;5 s</li><li><b>Horno:</b>&nbsp;10 s</li><li><b>Hoguera:</b>&nbsp;20 s</li></ul>`;
+ }else if(r.t==='smith'){
+  kind='Mesa de herrería';
+  body=`<div class="craft"><div class="g3" style="grid-template-columns:repeat(3,44px)">${r.m.map(i=>slot(i)).join('')}</div>${outp(r)}</div><ul class="key">${['Plantilla','Base','Añadido'].map((l,i)=>`<li>${slot(r.m[i])}${l}: ${esc(nm(r.m[i]))}</li>`).join('')}</ul>`;
+ }else{
+  kind='Mesa de fabricación, sin forma';
+  body=`<div class="craft">${chips(r.s)}${r.l?'':outp(r)}</div>`;
+ }
+ const title=r.l||nm(r.o)+(r.n?' ×'+r.n:'');
+ const words=[title,nm(r.o),...(r.s||[]),...Object.values(r.k||{}),...(r.m||[]),r.i||''].map(x=>N[x]?nm(x):x).join(' ').toLowerCase();
+ return `<article class="rc" data-q="${esc(words)}"><div><h3>${esc(title)}</h3><span class="kind">${kind}</span></div>${body}${r.h?`<p class="hint">${esc(r.h)}</p>`:''}</article>`;
+}
+for(const c of ['agua','medicina','armaduras','armas','mejoras','materiales'])document.getElementById('g-'+c).innerHTML=R.filter(r=>r.c===c).map(card).join('');
+
+const S=[['Lluvia','mano vacía mirando al cielo',0,0],['Manantial y caldero','montaña o más de 40 bloques sobre el mar',2,.5],['Río','mano vacía o botella',4,1.5],['Lago, charca o cueva','agua estancada',10,4],['Pantano o manglar','',30,10]];
+document.getElementById('sources').innerHTML=S.map(([n,d,r,p])=>`<div class="src"><div><b>${n}</b>${d?`<small>${d}</small>`:''}</div><div><div class="bar"><i style="width:${r/30*100}%;background:var(--warn)"></i></div><div class="bar" style="margin-top:4px"><i style="width:${p/30*100}%;background:#f0a830"></i></div><div class="nums">${r?r+' % intoxicación · '+p+' % parásitos':'Sin riesgo'}</div></div></div>`).join('')+
+`<div class="src"><div><b>Mar o playa</b><small>agua salada</small></div><div class="nums">No hidrata: quita 6 de sed. Hay que hervirla o cocinarla.</div></div>`;
+
+const M=[['#3f76c9','Hervir en la cantimplora','Con agua dentro, úsala (clic derecho) sobre una hoguera encendida. Al instante todos los tragos quedan limpios, también los de agua salada.',['Instantáneo','4 tragos']],
+['#55a8f0','Cocinar una botella de agua','Mete cualquier botella de agua en un ahumador, un horno o una hoguera y saldrá agua purificada, que hidrata más.',['Ahumador 5 s','Horno 10 s','Hoguera 20 s']],
+['#7fb3c9','Recoger lluvia','Bajo la lluvia, mira hacia arriba con la mano vacía para beber, o usa la cantimplora para llenarla. Es agua limpia desde el principio.',['Sin riesgo','Solo a cielo abierto']]];
+document.getElementById('methods').innerHTML=M.map(([c,t,d,tags])=>`<div class="step"><div class="ic" style="background:${c}"><svg width="28" height="34" viewBox="0 0 28 34" aria-hidden="true"><path d="M14 2C9 11 3 17 3 23a11 11 0 0 0 22 0c0-6-6-12-11-21z" fill="#fff"/><path d="M9 23a5 5 0 0 0 5 5" stroke="${c}" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></div><div><h3>${t}</h3><p>${d}</p>${tags.map(x=>`<span class="tag">${x}</span>`).join('')}</div></div>`).join('');
+
+const D=[['Agua purificada',30],['Cantimplora (cada trago, 4 tragos)',25],['Botella de agua',25],['Caldero',20],['Trago directo de río o lago',6],['Trago de lluvia',3]];
+document.getElementById('drinks').innerHTML=D.map(([n,v])=>`<div class="drink"><span>${n}</span><div class="bar"><i style="width:${v/30*100}%"></i></div><span>+${v}</span></div>`).join('');
+
+const W=[['Seda de araña','La sueltan las arañas (35 %) y las arañas de cueva (25 %).'],['Colmillo de trofeo','Siempre de los enemigos especiales de las invasiones, y a veces de las variantes y los acechadores. Solo si los mata un jugador.'],['Aleación de las pruebas','Recompensas de las Trial Chambers, más en las ominosas.'],['Fragmento antiguo','Cofres de las ciudades antiguas.'],['Núcleo ígneo','Bastiones y fortalezas del Nether.'],['Escama del vacío','Ciudades del End.'],['Fragmento de meteorito','Al minar los meteoritos que caen en el desastre de meteoritos.'],['Azufre','Depósitos de azufre que dejan los volcanes.']];
+document.getElementById('where').innerHTML=W.map(([t,d])=>`<div class="note"><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+const q=document.getElementById('q'),none=document.getElementById('none');
+q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();let any=false;
+ for(const a of document.querySelectorAll('.rc')){const hit=!v||a.dataset.q.includes(v);a.style.display=hit?'':'none';any=any||hit}
+ for(const s of document.querySelectorAll('section.cat')){const vis=[...s.querySelectorAll('.rc')].some(a=>a.style.display!=='none');s.style.display=!v||vis?'':'none'}
+ none.style.display=any?'none':'block'});
+}
+</script>
+</body>
+</html>

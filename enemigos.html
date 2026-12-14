@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de enemigos Ultra Hardcore</title>
+<meta name="claude:search" content="Bestiario del mod Ultra Hardcore para Minecraft: cómo detectan los monstruos, qué bloques rompe cada uno, sus variantes, los enemigos especiales de invasiones y Trial Chambers, El Gigante y las noches especiales. Incluye la escala de amenaza de 0 a 5, consejos para combatir a cada uno y un buscador. Fichas oscuras con barras de peligro, al estilo de una guía de juego.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2efe8,#131512);--ink:light-dark(#1c1b18,#ebeae4);--soft:light-dark(#5c574e,#a6a59d);--card:light-dark(#fff,#1d201c);--line:light-dark(#d8d2c5,#2e332c);--night:#141a12;--blood:#c8322a;--moss:#5f8a3a;--bone:#e9e2cc;--amber:#e8a02a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Pixelify Sans",Rubik,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:8px}
+h3{font-size:20px}
+p{margin:.4em 0;max-width:70ch}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--night);color:var(--bone)}
+.hero p{color:#c9c3ae}
+.hero .lead{font-size:18px;margin:12px 0 28px}
+.ladder{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end}
+@media(max-width:760px){.ladder{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.lv{border-radius:8px 8px 4px 4px;padding:12px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;gap:4px}
+.lv b{font:700 30px "Pixelify Sans",sans-serif}
+.lv strong{font-size:15px}
+.lv span{font-size:13px;color:rgba(255,255,255,.85);line-height:1.35}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:10px;align-items:center;padding:10px max(5vw,16px);flex-wrap:wrap}
+nav .scroll{display:flex;gap:6px;flex:1 1 420px;overflow-x:auto}
+nav .scroll a{flex:none}
+nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:9px 12px;border-radius:7px;white-space:nowrap}
+nav a:hover,nav a:focus-visible{background:var(--line);outline:none}
+#q{font:16px Rubik,sans-serif;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);flex:1 1 220px;min-height:44px}
+#q:focus-visible{outline:2px solid var(--blood);outline-offset:1px}
+section.cat{border-bottom:1px solid var(--line)}
+.cat>.wrap>p{color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr));gap:16px;margin-top:20px}
+.mob{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.mob header{display:flex;gap:12px;align-items:center}
+.face{width:48px;height:48px;border-radius:6px;flex:none;display:grid;place-items:center;font:700 22px "Pixelify Sans",sans-serif;color:#fff;box-shadow:inset -4px -4px 0 rgba(0,0,0,.25),inset 3px 3px 0 rgba(255,255,255,.18)}
+.mob h3{font-family:Rubik,sans-serif;font-size:18px;font-weight:700}
+.mob .sub{font-size:13px;color:var(--soft)}
+.stats{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;font-size:14px;align-items:center}
+.stats .bar{height:9px;border-radius:5px;background:light-dark(#e6e1d6,#2b3029);overflow:hidden}
+.stats .bar i{display:block;height:100%;background:var(--blood);border-radius:5px}
+.mob ul{margin:0;padding-left:18px;font-size:15px}
+.mob li{margin:2px 0}
+.tip{font-size:15px;border-left:3px solid var(--moss);padding-left:10px;margin:0}
+.tag{display:inline-block;font-size:13px;font-weight:500;border-radius:5px;padding:1px 8px;margin:0 6px 4px 0;background:light-dark(#efe6e4,#3a2422);color:light-dark(#8a231d,#f0a39d)}
+.tbl{overflow-x:auto;margin-top:18px}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;background:light-dark(#ebe6db,#232720)}
+.noise{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.5em;gap:8px 12px;align-items:center;margin-top:10px}
+.noise .bar{height:16px;border-radius:6px;background:light-dark(#e6e1d6,#2b3029);overflow:hidden}
+.noise .bar i{display:block;height:100%;background:var(--amber);border-radius:6px}
+.noise span:last-child{font-weight:700;text-align:right}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.tiers{display:grid;gap:10px;margin-top:18px}
+.tier{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+@media(max-width:700px){.tier{grid-template-columns:minmax(0,1fr)}}
+.tier b{font:700 20px "Pixelify Sans",sans-serif}
+.tier .who{font-weight:500}
+.empty{display:none;padding:30px 0;color:var(--soft)}
+footer{color:var(--soft);font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band hero">
+<div class="wrap">
+<h1>Guía de enemigos de Ultra Hardcore</h1>
+<p class="lead">Los monstruos no ganan vida ni daño con los días: aprenden a oírte, a rodear tus muros y a llegar en grupo. Esta es la escala de amenaza que marca qué te espera.</p>
+<div class="ladder" id="ladder"></div>
+<p style="margin-top:14px;font-size:14px">El nivel sube uno cada 5 días vivo, tras 3 días de aprendizaje. Tu progreso (armadura, Nether, End, habilidades) suma como mucho 2. Consúltalo con <code>/uhc threat</code>.</p>
+</div>
+</header>
+
+<nav aria-label="Secciones"><div class="wrap">
+<div class="scroll"><a href="./">&larr; Guías</a><a href="#sentidos">Sentidos</a><a href="#bestiario">Bestiario</a><a href="#variantes">Variantes</a><a href="#especiales">Especiales y jefes</a><a href="#refugios">Asaltos</a><a href="#eventos">Noches e invasiones</a><a href="#combate">Cómo pelear</a></div>
+<input id="q" type="search" placeholder="Buscar enemigo o habilidad" aria-label="Buscar enemigo o habilidad">
+</div></nav>
+
+<section class="band cat" id="sentidos"><div class="wrap">
+<h2>Te oyen antes de verte</h2>
+<p>Cada ruido tiene un alcance. Si estás a menos de un tercio de él, saben dónde estás y van directos. Desde más lejos solo se acercan a la zona. La lluvia reduce el alcance al 80 % y la tormenta al 60 %.</p>
+<div class="two">
+<div id="noise"></div>
+<div>
+<h3 style="margin-top:10px">Cómo pasar desapercibido</h3>
+<div class="tbl"><table><thead><tr><th>Situación</th><th>Te ven desde</th></tr></thead><tbody>
+<tr><td>Poca luz</td><td>55 % de la distancia</td></tr>
+<tr><td>Luz media</td><td>80 %</td></tr>
+<tr><td>Agachado</td><td>−25 %</td></tr>
+<tr><td>Corriendo</td><td>+20 %</td></tr>
+<tr><td>Antorcha o farol en la mano</td><td>Cuenta como luz: te delata</td></tr>
+</tbody></table></div>
+<p class="tip" style="margin-top:14px">De noche los hostiles cercanos pegan un 25 % más, son un 10 % más rápidos y detectan un 50 % más lejos. Siempre detectan un 50 % más lejos que en vanilla y te siguen buscando 10 s tras perderte.</p>
+</div>
+</div>
+</div></section>
+
+<section class="band cat" id="bestiario"><div class="wrap">
+<h2>Bestiario</h2>
+<p>Cómo se comporta cada tipo de monstruo. Las barras comparan oído y tenacidad entre ellos.</p>
+<div class="grid" id="g-mobs"></div>
+</div></section>
+
+<section class="band cat" id="variantes"><div class="wrap">
+<h2>Variantes: el tamaño delata su truco</h2>
+<p>Un 25 % de los monstruos que aparecen solos salen como variante, con una fortaleza y una debilidad. Un 12 % llega en grupo: manadas de 3-4 zombis de noche, parejas de esqueletos o nidos de 2-3 arañas bajo tierra. Si uno te encuentra, acuden los que estén a 16 bloques.</p>
+<div class="grid" id="g-var"></div>
+<div class="tbl"><table class="stack"><thead><tr><th>Según dónde y cuándo</th><th>Efecto</th></tr></thead><tbody>
+<tr><td>De día, al aire libre</td><td>Zombis y esqueletos detectan un 30 % menos</td></tr>
+<tr><td>Calor (desierto, badlands, sabana)</td><td>Zombis +10 % de velocidad; arañas −10 %</td></tr>
+<tr><td>Frío (nieve)</td><td>Zombis −10 % de velocidad; esqueletos +20 % de detección</td></tr>
+<tr><td>Humedad (selva, pantano, manglar)</td><td>Arañas +15 % de velocidad</td></tr>
+<tr><td>Bajo tierra</td><td>Arañas +10 % de velocidad; todos +10 % de detección</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band cat" id="especiales"><div class="wrap">
+<h2>Enemigos especiales y jefes</h2>
+<p>Aparecen en invasiones, noches especiales, Trial Chambers y tras noches sin dormir. Sueltan mejor botín, y los de invasión siempre dejan un colmillo de trofeo si los mata un jugador.</p>
+<div class="grid" id="g-esp"></div>
+</div></section>
+
+<section class="band cat" id="refugios"><div class="wrap">
+<h2>Qué puede romper cada uno</h2>
+<p>Si un monstruo a menos de 24 bloques no tiene camino hasta ti, primero busca otra entrada, luego rompe lo que su fuerza le permite y, si es un creeper bloqueado 3 s junto al muro, se enciende. Puedes ver las grietas y oír los golpes a tiempo de impedirlo: una puerta de madera aguanta unos 6 s a un zombi.</p>
+<div class="tiers" id="tiers"></div>
+<p class="tip" style="margin-top:16px">Construye con piedra labrada, ladrillos o pizarra profunda y pon puertas de hierro. Los cofres, barriles y hornos tampoco los rompe nadie. Esqueletos, arañas y brujas no rompen bloques: las arañas trepan y los esqueletos disparan.</p>
+</div></section>
+
+<section class="band cat" id="eventos"><div class="wrap">
+<h2>Noches especiales e invasiones</h2>
+<p>A mediodía se decide si la noche será especial y llega un presagio. Nunca en los 3 primeros días, y siempre con al menos 2 noches normales entre medias. Las invasiones empiezan tras el día 7, con 5 días entre una y otra, y se anuncian con tambores lejanos.</p>
+<div class="tbl"><table class="stack"><thead><tr><th>Noche</th><th>Qué pasa</th><th>Cómo prepararse</th></tr></thead><tbody id="nights"></tbody></table></div>
+<div class="tbl"><table class="stack"><thead><tr><th>Invasión</th><th>Oleadas</th><th>Enemigos</th><th>Recompensa por defensor</th></tr></thead><tbody>
+<tr><td><b>Incursión</b></td><td>3</td><td>Zombis, esqueletos y arañas</td><td>120 de experiencia, hierro, pan, vendas y flechas</td></tr>
+<tr><td><b>Asalto</b></td><td>4</td><td>Desde la 2.ª oleada, brutos y zapadores; los zombis rompen puertas; un caudillo encabeza la última</td><td>320 de experiencia, oro, antibióticos y vendas estériles</td></tr>
+<tr><td><b>Asedio</b></td><td>5</td><td>Más especiales y un caudillo con armadura de diamante</td><td>600 de experiencia, diamantes, botiquín y manzana dorada</td></tr>
+</tbody></table></div>
+<p class="tip" style="margin-top:14px">La horda llega desde la dirección que se anuncia, a 24-36 bloques. Cuando queda un 20 % de una oleada, o pasan 3 minutos, llega la siguiente tras un respiro de 20 s. La última hay que acabarla entera antes del amanecer, o la horda se retira sin recompensa. Jugadores a menos de 48 bloques defienden juntos contra una horda más grande.</p>
+</div></section>
+
+<section class="band cat" id="combate"><div class="wrap">
+<h2>Cómo pelear con ventaja</h2>
+<div class="grid" id="g-fight"></div>
+</div></section>
+
+<p class="band empty" id="none">Nada coincide con la búsqueda.</p>
+<footer class="band"><div class="wrap">Datos del mod Ultra Hardcore 0.1.0 (Minecraft 1.21.11) con la configuración por defecto. Los valores cambian si el servidor edita <code>server.json</code>.</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L=[['0','Aprendizaje','Sin asedios ni invasiones; menos eventos y variantes','#3f6b33',70],['1','Primeros peligros','Empiezan los asaltos a refugios','#6b7a2a',90],['2','Se endurece','Pueden llegar invasiones','#8a6d22',110],['3','Amenazas especiales','Brutos y zapadores incluso en invasiones pequeñas','#9a4f1f',130],['4','Peligro constante','Caudillos en cualquier invasión; más eventos','#a8351f',150],['5','Supervivencia extrema','Eventos +40 %, variantes y grupos +25 %, persecuciones +20 %','#8f1d1d',170]];
+document.getElementById('ladder').innerHTML=L.map(([n,t,d,c,h])=>`<div class="lv" style="background:${c};min-height:${h}px"><b>${n}</b><strong>${t}</strong><span>${d}</span></div>`).join('');
+
+const NZ=[['Combatir',20],['Picar o romper bloques',14],['Correr',12],['Recibir daño',12],['Abrir puertas o trampillas',10]];
+document.getElementById('noise').innerHTML=NZ.map(([n,v])=>`<div class="noise"><span>${n}</span><div class="bar"><i style="width:${v/20*100}%"></i></div><span>${v} bl.</span></div>`).join('');
+
+const card=(o,body)=>`<article class="mob" data-q="${esc((o.n+' '+o.s+' '+body).replace(/<[^>]+>/g,' ').toLowerCase())}"><header><span class="face" style="background:${o.c}">${esc(o.i)}</span><div><h3>${esc(o.n)}</h3><span class="sub">${esc(o.s)}</span></div></header>${body}</article>`;
+const bars=o=>`<div class="stats"><span>Oído</span><div class="bar"><i style="width:${o.h*20}%"></i></div><span>Tenacidad</span><div class="bar"><i style="width:${o.t*20}%"></i></div></div>`;
+const list=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+
+const M=[
+{n:'Zombi',s:'También husk y ahogado',i:'Z',c:'#4f7a3a',h:3,t:5,l:['Memoria de persecución ×2: te busca 20 s donde te vio por última vez','<b>Huele la sangre</b>: si sangras o tienes poca vida te encuentra sin verte, a 8-26 bloques','Rompe puertas y trampillas de madera, vallas, vidrio y hojas','Al atascarse sigue probando por otro lado'],tip:'Véndate antes de esconderte: sangrando te rastrea a través de paredes.'},
+{n:'Esqueleto',s:'También stray y bogged',i:'E',c:'#9b9a8f',h:2,t:2,l:['Oído algo pobre y se cansa antes','Te busca solo 6 s tras perderte','No rompe bloques: dispara desde lejos'],tip:'Rompe la línea de visión y espera: abandona pronto.'},
+{n:'Creeper',s:'',i:'C',c:'#3f8f3a',h:1,t:1,l:['Oído pobre y olvidadizo (memoria ×0,5)','Abandona si te pierde','Si lleva 3 s bloqueado a menos de 5 bloques sin verte, <b>se enciende junto al muro</b> para abrir brecha'],tip:'Un muro doble evita que la explosión llegue al interior.'},
+{n:'Araña',s:'20 de vida (vanilla 16)',i:'A',c:'#3b2f2a',h:5,t:4,l:['El mejor oído; te busca 12 s','<b>Ve en la oscuridad</b>: tu sigilo por falta de luz no sirve, y te siente a 10 bloques en la oscuridad a través de paredes','Mordisco de 3 con <b>veneno</b> (en difícil, nivel II), también en fácil','Detecta a 24 bloques; trepa en vez de romper'],tip:'La leche quita el veneno. Sin regeneración natural, cada mordisco cuenta.'},
+{n:'Araña de cueva',s:'16 de vida (vanilla 12)',i:'AC',c:'#1f4a52',h:5,t:4,l:['Mordisco de 3 con <b>Wither</b> en vez de veneno: puede matar','Aparece sola bajo tierra (35 % en cuevas, siempre en minas abandonadas), nunca en superficie'],tip:'Lleva leche a las minas abandonadas: son su territorio.'},
+{n:'Saqueadores e illagers',s:'Vindicador, evocador…',i:'I',c:'#5a6470',h:3,t:4,l:['Tenaces: te rastrean 15 s','No abandonan al atascarse','Rompen puertas de madera, vidrio y vallas'],tip:'Una puerta de hierro los detiene.'},
+{n:'Bruja',s:'Y el resto de hostiles',i:'B',c:'#5b3a6e',h:3,t:3,l:['Oído normal o algo pobre','No rompe bloques'],tip:''},
+{n:'Enderman, warden y Gigante',s:'Conservan su IA propia',i:'?',c:'#222',h:0,t:0,l:['No usan el sistema de ruido, sigilo ni asaltos del mod'],tip:''}
+];
+document.getElementById('g-mobs').innerHTML=M.map(o=>card(o,(o.h?bars(o):'')+list(o.l)+(o.tip?`<p class="tip">${o.tip}</p>`:''))).join('');
+
+const V=[
+{n:'Corredor',s:'Zombi · más pequeño',i:'Z',c:'#6c9a48',g:'+35 % de velocidad',w:'−35 % de vida'},
+{n:'Robusto',s:'Zombi · más grande',i:'Z',c:'#3b5a2a',g:'+60 % de vida y resiste los empujones',w:'−15 % de velocidad'},
+{n:'Aullador',s:'Zombi',i:'Z',c:'#4f7a3a',g:'Al encontrarte aúlla y llama a los zombis sin objetivo de 24 bloques (cada 30 s)',w:'−15 % de vida'},
+{n:'Tirador',s:'Esqueleto',i:'E',c:'#7d7c72',g:'Detecta un 60 % más lejos',w:'−20 % de vida'},
+{n:'Hostigador',s:'Esqueleto',i:'E',c:'#b3b2a6',g:'+25 % de velocidad',w:'−15 % de vida'},
+{n:'Tejedora',s:'Araña',i:'A',c:'#3b2f2a',g:'Al morder puede dejarte en una telaraña (25 %, cada 10 s como mucho; dura 30 s)',w:'−10 % de velocidad'},
+{n:'Sigiloso',s:'Creeper',i:'C',c:'#2c6a2a',g:'No hace ningún ruido, ni al encenderse',w:'−10 % de velocidad'}];
+document.getElementById('g-var').innerHTML=V.map(o=>card(o,`<div><span class="tag">Fortaleza</span>${esc(o.g)}</div><div><span class="tag" style="background:light-dark(#e4efe0,#22331e);color:light-dark(#2f6a25,#9fd18f)">Debilidad</span>${esc(o.w)}</div>`)).join('');
+
+const E=[
+{n:'El Gigante',s:'Jefe · 5.ª noche sin dormir',i:'G',c:'#6f6a5a',l:['12 bloques de alto, 300 de vida, armadura e inmune al empuje','Aparece a medianoche a unos 30 bloques, solo si estás al aire libre','Golpe de 10 de cerca y <b>pisotón</b> en área de 9 bloques que lanza y ralentiza, avisado con humo en los pies','Mientras está: no se puede dormir y llegan refuerzos cada 20 s','Se va al amanecer, a los 15 minutos o si mueres'],tip:'Salta justo cuando pisa para esquivar el pisotón. Duerme antes de la 5.ª noche para evitarlo.'},
+{n:'Caudillo de la horda',s:'Invasión · Asalto y Asedio',i:'K',c:'#8f1d1d',l:['Brilla y es ignífugo','+80 de vida (+120 en Asedio), más daño y armadura completa','Rompe mampostería: roca, tierra, arena, terracota','Suelta su equipo al morir'],tip:'Contra él, muros de piedra labrada o ladrillos: ni él puede romperlos.'},
+{n:'Bruto',s:'Invasión · zombi',i:'Br',c:'#5a4a3a',l:['Casco y peto de hierro, +20 de vida, resiste los empujones','Rompe madera: tablones, troncos, lana, librerías'],tip:''},
+{n:'Zapador',s:'Invasión · creeper',i:'Zp',c:'#3f8f3a',l:['Viene a abrir brechas en los muros'],tip:'Mátalo a distancia antes de que llegue al muro.'},
+{n:'Acechador',s:'Noche de silencio',i:'Ac',c:'#2a2d33',l:['Zombi silencioso e <b>invisible</b>, salvo por sus partículas','De 1 a 3 por jugador; se van al amanecer'],tip:'Fíjate en las partículas y escucha: en esa noche el resto del mundo calla.'},
+{n:'Élites de las Trial Chambers',s:'8 % (25 % en ominosas)',i:'★',c:'#b07a1a',l:['20 % más grandes, doble de vida, armadura de hierro y resistencia al empuje','Botín propio: oro, diamante, esmeraldas; 4 % de equipo exclusivo','En las cámaras todos los enemigos tienen +50 % de vida y +30 % de daño y te detectan a 40 bloques'],tip:'Un 25 % trae un acompañante de otro tipo: no te confíes con un solo enemigo.'}];
+document.getElementById('g-esp').innerHTML=E.map(o=>card(o,list(o.l)+(o.tip?`<p class="tip">${o.tip}</p>`:''))).join('');
+
+const T=[['Frágil','Puertas y trampillas de madera, vallas, vidrio y paneles, hojas, paja','Zombis, illagers y todos los de abajo','#c8322a'],['Madera','Tablones, troncos, losas y escaleras de madera, lana, librerías','Brutos de invasión y los de abajo','#d06a1c'],['Mampostería','Roca, tierra, grava, arena, barro, terracota','Caudillos de invasión y devastadores','#8a6d22'],['Nada','Piedra labrada, ladrillos, pizarra profunda, obsidiana, puertas de hierro, cofres, barriles, hornos','Nadie','#3f6b33']];
+document.getElementById('tiers').innerHTML=T.map(([t,b,w,c])=>`<div class="tier" style="border-left:6px solid ${c}"><b>${t}</b><span>${b}</span><span class="who">${w}</span></div>`).join('');
+
+const N=[['De sangre','Entre ×1,5 y ×2,5 monstruos, con más daño y velocidad; niebla rojiza; experiencia extra','Quédate en el refugio con flechas'],['De niebla','Se ve de 10 a 22 bloques; sonidos falsos alrededor; algo más de monstruos','Antorchas en el perímetro y no salgas lejos'],['De cacería','Te detectan mucho más lejos, y los que están a 32-64 bloques van a por ti sin verte','Muros sin huecos y puertas de hierro'],['De silencio','Casi no se oye nada y hay menos monstruos, pero aparecen acechadores invisibles','Vigila las partículas'],['De tormenta','Tormenta eléctrica toda la noche, rayos cerca, frío a la intemperie y monstruos más peligrosos','Ropa de abrigo o refugio techado'],['Plaga de no muertos','Entre ×1,5 y ×2,5 monstruos, más agresivos, y los no muertos no arden al sol','Ni de día estás a salvo']];
+document.getElementById('nights').innerHTML=N.map(([a,b,c])=>`<tr><td><b>${a}</b></td><td>${b}</td><td>${c}</td></tr>`).join('');
+
+const F=[
+{n:'Hoja consagrada',s:'Contra no muertos',i:'HC',c:'#d9a91e',l:['+60 % de daño a zombis, esqueletos y demás no muertos','Oro + fragmento antiguo; muy encantable']},
+{n:'Machete de cazador',s:'Contra arañas',i:'MC',c:'#9aa3ad',l:['+60 % de daño a arañas y artrópodos','Hierro + colmillo de trofeo']},
+{n:'Armadura de cazador',s:'Para cazar especiales',i:'AC',c:'#8a5a2c',l:['+5 % de daño a hostiles y +8 % a especiales, variantes y acechadores','−6 % de visibilidad']},
+{n:'Arco largo y ballesta pesada',s:'Para zapadores y caudillos',i:'AL',c:'#6b5233',l:['Arco largo: +25 % de daño y +30 % de alcance','Ballesta pesada: +60 % de daño y doble de precisión']},
+{n:'Colmillo de trofeo',s:'Material de caza',i:'CT',c:'#e8dcc0',l:['Siempre de los especiales de invasión; a veces de variantes y acechadores','Solo si lo mata un jugador','Sirve para armadura de cazador, machete, arco largo y módulo de combate']},
+{n:'Hábitos que salvan',s:'',i:'!',c:'#5f8a3a',l:['Agáchate y apaga la luz de la mano para moverte sin ser visto','No combatas ni piques cerca de una horda: es el ruido que más lejos llega','Véndate: la sangre atrae a los zombis','Lleva leche contra veneno y Wither']}];
+document.getElementById('g-fight').innerHTML=F.map(o=>card(o,list(o.l))).join('');
+
+const q=document.getElementById('q'),none=document.getElementById('none');
+q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();let any=false;
+ for(const a of document.querySelectorAll('.mob')){const hit=!v||a.dataset.q.includes(v);a.style.display=hit?'':'none';any=any||hit}
+ for(const s of document.querySelectorAll('section.cat')){const has=s.querySelector('.mob');const vis=!has||[...s.querySelectorAll('.mob')].some(a=>a.style.display!=='none');s.style.display=!v||(has&&vis)?'':'none'}
+ none.style.display=any||!v?'none':'block'});
+}
+</script>
+</body>
+</html>

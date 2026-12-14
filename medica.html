@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía médica Ultra Hardcore</title>
+<meta name="claude:search" content="Guía de heridas y enfermedades del mod Ultra Hardcore para Minecraft: dónde caen las heridas, sangrado, infección, esguinces y fracturas, y fichas de cada enfermedad con causas, síntomas, tratamiento y prevención. Incluye el botiquín completo con recetas y efectos, y un buscador. Estilo de caja de medicamentos en verde esmeralda y blanco.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f5f1,#111613);--ink:light-dark(#1a1d1b,#e9ece9);--soft:light-dark(#56605a,#a3aca6);--card:light-dark(#fff,#1a201c);--line:light-dark(#d6dcd7,#2b342e);--em:#0b7a52;--deep:light-dark(#0b5c3f,#0a3a29);--red:#c8322a;--pink:light-dark(#ffe1e8,#3a2026)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Pixelify Sans",Rubik,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:8px}
+h3{font-size:20px}
+p{margin:.4em 0;max-width:70ch}
+code{overflow-wrap:anywhere}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--deep);color:#f1fbf6}
+.hero p{color:#cfeadf}
+.hero .lead{font-size:18px;margin:12px 0 24px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,3vw,44px);align-items:center}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.body{background:rgba(255,255,255,.07);border-radius:12px;padding:16px;display:grid;place-items:center}
+.body svg{width:100%;max-width:340px;height:auto}
+.rules{display:grid;gap:12px}
+.rule{background:#fff;color:#14261d;border-radius:10px;padding:14px 16px}
+.rule h3{font-family:Rubik,sans-serif;font-size:17px;font-weight:700;margin-bottom:2px}
+.rule p{margin:0;font-size:15px;color:#2e4438}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:10px;align-items:center;padding:10px max(5vw,16px);flex-wrap:wrap}
+nav .scroll{display:flex;gap:6px;flex:1 1 420px;overflow-x:auto}
+nav .scroll a{flex:none}
+nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:9px 12px;border-radius:7px;white-space:nowrap}
+nav a:hover,nav a:focus-visible{background:var(--line);outline:none}
+#q{font:16px Rubik,sans-serif;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);flex:1 1 220px;min-height:44px}
+#q:focus-visible{outline:2px solid var(--em);outline-offset:1px}
+section.cat{border-bottom:1px solid var(--line)}
+.cat>.wrap>p{color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:16px;margin-top:20px}
+.dz{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.dz header{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:14px 16px;background:var(--pink)}
+.dz h3{font-family:Rubik,sans-serif;font-size:18px;font-weight:700}
+.lvls{font:700 14px "Pixelify Sans",sans-serif;color:var(--red);white-space:nowrap}
+.dz dl{margin:0;padding:14px 16px;display:grid;gap:8px}
+.dz dt{font-size:13px;font-weight:700;color:var(--soft)}
+.dz dd{margin:0;font-size:15px}
+.dz dd.tx{color:light-dark(#0b5c3f,#7fd6ae);font-weight:500}
+.tbl{overflow-x:auto;margin-top:18px}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;background:light-dark(#e6efe9,#1f2a23)}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px;margin-top:20px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.note h3{font-family:Rubik,sans-serif;font-size:17px;font-weight:700;margin-bottom:4px}
+.note p{font-size:15px;margin:0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:10px;margin-top:18px}
+.st{border-radius:10px;padding:14px;color:#fff}
+.st b{display:block;font:700 22px "Pixelify Sans",sans-serif}
+.st span{font-size:15px}
+.empty{display:none;padding:30px 0;color:var(--soft)}
+footer{color:var(--soft);font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band hero">
+<div class="wrap">
+<h1>Guía médica de Ultra Hardcore</h1>
+<p class="lead">La comida ya no cura. Cada golpe puede dejar una herida en una parte del cuerpo, y todas las enfermedades tienen causa, tratamiento y forma de evitarlas. Ninguna es permanente.</p>
+<div class="two">
+<div class="body">
+<svg viewBox="0 0 320 300" role="img" aria-label="Probabilidad de que una herida caiga en cada parte del cuerpo">
+<g fill="#cfeadf" stroke="#0a3a29" stroke-width="2">
+<rect x="130" y="14" width="60" height="58" rx="6" fill="#f3c7b3"/>
+<rect x="122" y="78" width="76" height="92" rx="6" fill="#e8584f"/>
+<rect x="88" y="78" width="30" height="92" rx="6" fill="#ef8a63"/>
+<rect x="202" y="78" width="30" height="92" rx="6" fill="#ef8a63"/>
+<rect x="124" y="174" width="34" height="108" rx="6" fill="#f3b38f"/>
+<rect x="162" y="174" width="34" height="108" rx="6" fill="#f3b38f"/>
+</g>
+<g font-family="Pixelify Sans, sans-serif" font-weight="700" fill="#fff" text-anchor="middle">
+<text x="160" y="50" font-size="18" fill="#3a2a22">10 %</text>
+<text x="160" y="130" font-size="22">30 %</text>
+<text x="160" y="150" font-size="12" font-family="Rubik, sans-serif" font-weight="500">torso</text>
+<text x="103" y="130" font-size="13">20 %</text>
+<text x="217" y="130" font-size="13">20 %</text>
+<text x="141" y="232" font-size="13" fill="#3a2a22">10 %</text>
+<text x="179" y="232" font-size="13" fill="#3a2a22">10 %</text>
+</g>
+<g font-family="Rubik, sans-serif" font-size="13" fill="#cfeadf">
+<text x="200" y="40">cabeza</text><text x="236" y="200">brazos</text><text x="204" y="270">piernas</text>
+</g>
+</svg>
+</div>
+<div class="rules">
+<div class="rule"><h3>La vida solo vuelve con tratamientos y descanso</h3><p>Y solo si tienes comida (más de 3 muslos). Dormir una noche bien alimentado recupera 3 corazones. Con la dieta variada curas un 50 % más rápido.</p></div>
+<div class="rule"><h3>Los tratamientos se usan manteniendo el clic derecho</h3><p>Tardan y te ralentizan. Si no hay nada que tratar, no se gastan. Busca un sitio seguro antes de curarte.</p></div>
+<div class="rule"><h3>Consulta qué tienes</h3><p><code>/uhc diseases</code> muestra cada enfermedad, por qué la tienes y cómo aliviarla. La <b>guía médica</b> (libro + trapo + polvo de hueso) tiene la ficha completa de cada una.</p></div>
+</div>
+</div>
+</div>
+</header>
+
+<nav aria-label="Secciones"><div class="wrap">
+<div class="scroll"><a href="./">&larr; Guías</a><a href="#heridas">Heridas</a><a href="#enfermedades">Enfermedades</a><a href="#botiquin">Botiquín</a><a href="#prevencion">Prevención</a></div>
+<input id="q" type="search" placeholder="Buscar síntoma, causa o remedio" aria-label="Buscar síntoma, causa o remedio">
+</div></nav>
+
+<section class="band cat" id="heridas"><div class="wrap">
+<h2>Heridas y lesiones</h2>
+<p>Los golpes de enemigos, los proyectiles y las explosiones pueden abrir heridas, sobre todo con espadas y hachas. Cada herida se ve en tu personaje y los demás jugadores también la ven.</p>
+<div class="grid" id="g-heridas"></div>
+<div class="steps" id="falls"></div>
+</div></section>
+
+<section class="band cat" id="enfermedades"><div class="wrap">
+<h2>Enfermedades y condiciones</h2>
+<p>Los niveles van de I a III. Los síntomas perceptivos y motores son ficticios: se inspiran de forma respetuosa en experiencias reales, pero no reproducen ninguna enfermedad. Dormir de noche reduce la fiebre, la alteración perceptiva y el temblor.</p>
+<div class="grid" id="g-enf"></div>
+</div></section>
+
+<section class="band cat" id="botiquin"><div class="wrap">
+<h2>Botiquín: qué cura cada cosa</h2>
+<p>Las infusiones y el tónico se hacen con agua purificada (una botella de agua cocinada en horno, ahumador u hoguera) y devuelven la botella vacía.</p>
+<div class="tbl"><table class="stack"><thead><tr><th>Objeto</th><th>Receta</th><th>Efecto</th></tr></thead><tbody id="kit"></tbody></table></div>
+</div></section>
+
+<section class="band cat" id="prevencion"><div class="wrap">
+<h2>Mejor prevenir</h2>
+<div class="notes" id="prev"></div>
+</div></section>
+
+<p class="band empty" id="none">Nada coincide con la búsqueda.</p>
+<footer class="band"><div class="wrap">Datos del mod Ultra Hardcore 0.1.0 (Minecraft 1.21.11) con la configuración por defecto. Es una guía de un juego: no da consejo médico real.</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const card=o=>`<article class="dz" data-q="${esc([o.n,o.c,o.s,o.t,o.p].join(' ').replace(/<[^>]+>/g,' ').toLowerCase())}"><header><h3>${o.n}</h3><span class="lvls">${o.l||''}</span></header><dl><dt>Causas</dt><dd>${o.c}</dd><dt>Síntomas</dt><dd>${o.s}</dd><dt>Tratamiento</dt><dd class="tx">${o.t}</dd>${o.p?`<dt>Prevención</dt><dd>${o.p}</dd>`:''}</dl></article>`;
+
+const H=[
+{n:'Sangrado',l:'I – III',c:'Golpes de enemigos, proyectiles y explosiones; más con espadas y hachas',s:'Pierdes vida poco a poco. El nivel I coagula solo; el II y el III no. Correr lo empeora. Los zombis huelen la sangre y te encuentran sin verte',t:'Trapo (lo frena, pero queda sucio), venda (−1 nivel) o venda estéril (−2 niveles y −50 % de riesgo de infección)',p:'Armadura; la habilidad Cuidado de heridas quita un 15 % de sangrado por rango'},
+{n:'Infección',l:'leve · moderada · grave',c:'Heridas abiertas o tapadas con trapos sucios (el agua dobla el riesgo; con ropa mojada, hasta +75 %), y golpes de zombis, ahogados, momias, aldeanos zombi, piglins zombificados, zoglins y bogged',s:'El riesgo se acumula: a 50 avisa y a 100 empieza. La leve remite si cuidas las heridas y comes; la moderada debilita y da fiebre; la grave hace daño',t:'Antiséptico para la leve; antibióticos para las demás (dos dosis si es grave)',p:'Vendas estériles, la armadura (con hierro completo el riesgo por golpe baja a la mitad, como mucho −70 %), la armadura médica, el módulo antiséptico, la habilidad Asepsia (−20 % por rango) y comer fruta y verdura'},
+{n:'Esguince',l:'caída de ~7 bloques',c:'Caídas desde unos 7 bloques',s:'Cojera',t:'Férula para entablillarlo; analgésicos para el dolor. Sana en 1 día',p:'Armadura de explorador o expedición (−10 % y −5 % de daño por caída por pieza) y el módulo de muelles'},
+{n:'Fractura',l:'caída de ~11 bloques',c:'Caídas desde unos 11 bloques',s:'Cojera fuerte y salto reducido. Correr con ella duele',t:'Solo sana entablillada con férula, en 3 días. Los analgésicos reducen la cojera 5 minutos',p:'No saltes desde alturas; agua debajo si tienes que bajar'}];
+document.getElementById('g-heridas').innerHTML=H.map(card).join('');
+document.getElementById('falls').innerHTML=[['0-6 bloques','Solo el daño normal','#3d8b5f'],['~7 bloques','Esguince: cojera, sana en 1 día','#c98a1f'],['~11 bloques','Fractura: férula y 3 días','#c8322a']].map(([a,b,c])=>`<div class="st" style="background:${c}"><b>${a}</b><span>${b}</span></div>`).join('');
+
+const D=[
+{n:'Intoxicación',l:'I – III',c:'Carne o pescado crudos (el pollo más), comida pasada o podrida, agua sin tratar',s:'Náuseas, debilidad, hambre y vómitos',t:'Se pasa sola en unos minutos. Dormir la reduce a la mitad y el carbón activado mucho más',p:'Cocinar todo, vigilar la frescura y hervir el agua'},
+{n:'Fiebre',l:'I – III',c:'Infección moderada o grave, parásitos avanzados, pasar mucho frío empapado',s:'Sube la temperatura corporal con escalofríos, más sed y cansancio, debilidad, lentitud y mareos',t:'Curar la causa; la infusión de hierbas o los analgésicos la bajan y la controlan un rato. Baja sola si no hay causa',p:'Secarse junto al fuego y tratar las infecciones a tiempo'},
+{n:'Parásitos',l:'I – III',c:'Agua sin tratar (más en pantanos y aguas estancadas), carne o pescado crudos, comida pasada',s:'Incuban unos minutos sin síntomas; luego hambre, sed y pérdida de nutrientes. En fase III dañan y dan fiebre',t:'Antiparasitario (dos dosis si están avanzados)',p:'Hervir el agua y cocinar la comida. La fruta y verdura bajan el riesgo un 20 %'},
+{n:'Alteración perceptiva',l:'I – III',c:'Mucho tiempo a oscuras bajo tierra, varias noches sin dormir, fiebre muy alta, agotamiento',s:'Solo en tu pantalla: sonidos falsos (pasos, puertas, gruñidos), ecos de sonidos reales, figuras oscuras en la periferia que desaparecen al mirarlas; en fase III, mareos breves',t:'Luz y cielo abierto, compañía de otros jugadores, dormir, y la infusión calmante, que anula los síntomas un rato',p:'Salir a la superficie de vez en cuando y dormir de noche'},
+{n:'Temblor',l:'I – III',c:'Hipotermia, fiebre muy alta, agotamiento, comer pez globo crudo',s:'Manos temblorosas (los demás también lo ven), la mira se balancea, picas y atacas más despacio; en fase II–III a veces se escapa el bloque al construir',t:'Entrar en calor, descansar y el tónico estabilizador, que lo reduce y lo controla un rato',p:'Abrigo, descanso y no comer pez globo crudo'},
+{n:'Somnolencia',l:'I – III',c:'El cansancio sube con el tiempo despierto, más rápido si esprintas o tienes insomnio. Niveles a 50, 70 y 85',s:'I: picas un 10 % más lento. II: atacas y te mueves más despacio. III: microsueños, unos segundos de ceguera y lentitud',t:'Dormir hasta la mañana quita 80 de cansancio',p:'Dormir cada noche. La habilidad Aguante quita un 12 % de cansancio por rango'},
+{n:'Insomnio',l:'I – III',c:'Noches seguidas sin dormir; pasar la noche con dolor sin analgésicos, con fiebre o con alteraciones perceptivas',s:'Al acostarte puede que no te duermas: te levantas y el chat dice por qué. Hay que esperar 20 s para reintentarlo y cada fallo lo agrava. Con 5 noches sin dormir llega El Gigante',t:'Té de amapola: baja el insomnio y te deja sedado unos 5 minutos, durante los que te duermes seguro. La infusión calmante ayuda a no fallar. De día, con luz, baja poco a poco',p:'Dormir abrigado, hidratado, comido, seco y sin dolor'},
+{n:'Hipotermia',l:'I – III',c:'Frío del bioma, la altura, la noche, la nieve y la lluvia; estar mojado enfría mucho más',s:'I: picas más lento. II: lentitud. III: congelación y daño. Tiritar gasta hambre más rápido',t:'Fuente de calor cercana (se entra en calor 3 veces más rápido y seca), ropa de abrigo, refugio y comida caliente (guisos, sopas, patata asada: hasta +6 °C percibidos durante 3 minutos)',p:'Cuero, forro de lana, armadura de explorador, expedición o superviviente, y la habilidad Piel curtida'},
+{n:'Golpe de calor',l:'I – III',c:'Desiertos, badlands, Nether, cerca del fuego; en selvas y pantanos el calor se siente 3 °C más',s:'I: sed. II: debilidad. III: náuseas y daño. Acumula cansancio (+1 por minuto y nivel)',t:'Sombra, quitarse metal pesado y beber, que refresca un poco',p:'Forro ligero, armadura de explorador y beber a menudo'},
+{n:'Deshidratación',l:'sed I – II · 0',c:'La sed baja 35 de 100 por día en reposo; correr, nadar, el calor y el Nether la aceleran. El agua de mar quita 6',s:'Sed I: te cansas antes. Sed II: te mueves y peleas peor. A 0 pierdes vida, y deshidratado no te curas',t:'Beber agua segura: agua purificada (+30), cantimplora (+25 por trago) o botella (+25)',p:'Llevar cantimplora y hervir el agua'},
+{n:'Desnutrición',l:'por grupo',c:'Dejar vacío uno de los tres grupos: proteína, hidratos o fruta y verdura. Por debajo de 20 ya hay carencia',s:'Sin proteína: −10 % de daño y −25 % de recuperación. Sin hidratos: +15 % de cansancio y −5 % de velocidad. Sin fruta y verdura: +25 % de riesgo de infección y parásitos',t:'Comer de todo. Los guisos y sopas alimentan también los otros dos grupos',p:'Cocinar: aprovechas un 25 % más de nutrientes que de la comida cruda'},
+{n:'Veneno y Wither',l:'arañas',c:'Mordiscos de araña (veneno) y de araña de cueva (Wither), también en fácil',s:'El veneno no mata, pero sin regeneración natural cada mordisco cuenta. El Wither sí puede matar',t:'Leche',p:'Machete de cazador (+60 % contra arañas) y luz en las minas abandonadas'}];
+document.getElementById('g-enf').innerHTML=D.map(card).join('');
+
+const K=[['Trapo','1 lana → 3, o 3 cuerdas → 1','Frena el sangrado y tapa la herida, pero queda sucia'],['Venda','2 trapos + papel → 2','Sangrado −1, cierra la herida, algo de vida'],['Antiséptico','Botella de vidrio + ojo de araña fermentado + azúcar','Desinfecta; frena la infección leve'],['Venda estéril','2 vendas + antiséptico → 2','Sangrado −2, cierra la herida, −50 % de riesgo de infección'],['Férula','Palo, trapo, palo (en fila)','Entablilla el esguince o la fractura'],['Analgésicos','Papel + bayas luminosas + polvo de hueso → 2','5 min: menos cojera y dolor; bajan la fiebre'],['Antibióticos','Botella + champiñón marrón + champiñón rojo + rodaja de sandía reluciente','Combaten la infección (dos dosis si es grave)'],['Cataplasma de hierbas','Trapo + flor pequeña + hojas','Algo de vida y limpieza: remedio temprano'],['Botiquín','Cuero + 2 vendas estériles + antiséptico + analgésicos + férula','Lo cura casi todo y recupera 5 corazones'],['Carbón activado','2 carbón vegetal + polvo de hueso → 2','Reduce mucho la intoxicación'],['Antiparasitario','3 semillas de calabaza + alga seca + carbón activado → 2','Elimina los parásitos (dos dosis si están avanzados)'],['Infusión de hierbas','Agua purificada + helecho + diente de león','Baja la fiebre'],['Infusión calmante','Agua purificada + margarita + azúcar','Anula la alteración perceptiva un rato y ayuda a dormirse'],['Tónico estabilizador','Agua purificada + rodaja de sandía reluciente + bayas luminosas','Reduce el temblor y lo controla un rato'],['Té de amapola','Agua purificada + amapola + panal','Baja el insomnio y te seda 5 minutos: te duermes seguro'],['Leche','Cubo de leche (vanilla)','Quita el veneno y el Wither de las arañas']];
+document.getElementById('kit').innerHTML=K.map(([a,b,c])=>`<tr data-q="${esc((a+' '+b+' '+c).toLowerCase())}"><td><b>${a}</b></td><td>${b}</td><td>${c}</td></tr>`).join('');
+
+const P=[['Armadura médica','Cada pieza: −8 % de riesgo de infección y enfermedad y +8 % de curación. Lana + venda estéril.'],['Habilidades de medicina','Tratamiento eficaz: +15 % de curación por rango y antibióticos más duraderos. Cuidado de heridas: −15 % de sangrado por rango y piernas que sanan antes. Asepsia: −20 % de riesgo de infección por rango.'],['Dieta variada','Bien alimentado curas un 50 % más rápido. Con mucha fruta y verdura, −20 % de riesgo de infección y parásitos.'],['Agua y comida seguras','Hierve el agua o cocina la botella, y cocina la carne y el pescado. Evitas la intoxicación y los parásitos de una vez.'],['Duerme cada noche','Quita cansancio, reduce la fiebre, la alteración perceptiva y el temblor, recupera vida y evita el insomnio y El Gigante.'],['Mantente seco y templado','Mojado y con frío llega la fiebre, y las heridas se infectan más. Una hoguera seca y calienta tres veces más rápido.']];
+document.getElementById('prev').innerHTML=P.map(([a,b])=>`<div class="note" data-q="${esc((a+' '+b).toLowerCase())}"><h3>${a}</h3><p>${b}</p></div>`).join('');
+
+const q=document.getElementById('q'),none=document.getElementById('none');
+q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();let any=false;
+ for(const a of document.querySelectorAll('[data-q]')){const hit=!v||a.dataset.q.includes(v);a.style.display=hit?'':'none';any=any||hit}
+ for(const s of document.querySelectorAll('section.cat')){const items=[...s.querySelectorAll('[data-q]')];s.style.display=!v||items.some(a=>a.style.display!=='none')?'':'none'}
+ document.getElementById('falls').style.display=v?'none':'';
+ none.style.display=any||!v?'none':'block'});
+}
+</script>
+</body>
+</html>
