@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía del mundo vivo</title>
+<meta name="description" content="Guía de jugador de Ultra Hardcore 0.2.0: muerte permanente, vehículos, jefes, facciones, estructuras, estaciones y electricidad.">
+<meta name="claude:search" content="Guía de jugador de las Expansiones II «Mundo vivo» y III «Extinción» del mod Ultra Hardcore para Minecraft: muerte permanente, vehículos con piezas, combustible y mejoras, eras de la extinción, jefes (Coloso, Matriarca, Abisal y Experimento), perfiles de dificultad, mochilas y peso, cocina y conservas, acampada, lesiones, defensas y electricidad, zombis especiales, criaturas y jefes, facciones y supervivientes, estructuras, estaciones, especializaciones y el World Director. Fichas oscuras con buscador, al estilo de una guía de juego.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2efe8,#131512);--ink:light-dark(#1c1b18,#ebeae4);--soft:light-dark(#5c574e,#a6a59d);--card:light-dark(#fff,#1d201c);--line:light-dark(#d8d2c5,#2e332c);--night:#141a12;--blood:#c8322a;--moss:#5f8a3a;--bone:#e9e2cc;--amber:#e8a02a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Pixelify Sans",Rubik,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:8px}
+h3{font-size:20px}
+p{margin:.4em 0;max-width:70ch}
+code{font-size:.92em;background:light-dark(#ebe6db,#262a23);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--night);color:var(--bone)}
+.hero p{color:#c9c3ae}
+.hero .lead{font-size:18px;margin:12px 0 28px}
+.hero code{background:#26301f;color:var(--bone)}
+.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:end}
+@media(max-width:700px){.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lv{border-radius:8px 8px 4px 4px;padding:12px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;gap:4px}
+.lv b{font:700 30px "Pixelify Sans",sans-serif}
+.lv strong{font-size:16px}
+.lv span{font-size:13px;color:rgba(255,255,255,.88);line-height:1.35}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:10px;align-items:center;padding:10px max(5vw,16px);flex-wrap:wrap}
+nav .scroll{display:flex;gap:6px;flex:1 1 420px;overflow-x:auto}
+nav .scroll a{flex:none}
+nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:9px 12px;border-radius:7px;white-space:nowrap}
+nav a:hover,nav a:focus-visible{background:var(--line);outline:none}
+#q{font:16px Rubik,sans-serif;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);flex:1 1 220px;min-height:44px}
+#q:focus-visible{outline:2px solid var(--blood);outline-offset:1px}
+section.cat{border-bottom:1px solid var(--line)}
+.cat>.wrap>p{color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr));gap:16px;margin-top:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.card header{display:flex;gap:12px;align-items:center}
+.face{width:48px;height:48px;border-radius:6px;flex:none;display:grid;place-items:center;font:700 20px "Pixelify Sans",sans-serif;color:#fff;box-shadow:inset -4px -4px 0 rgba(0,0,0,.25),inset 3px 3px 0 rgba(255,255,255,.18)}
+.card h3{font-family:Rubik,sans-serif;font-size:18px;font-weight:700}
+.card .sub{font-size:13px;color:var(--soft)}
+.card ul{margin:0;padding-left:18px;font-size:15px}
+.card li{margin:2px 0}
+.tip{font-size:15px;border-left:3px solid var(--moss);padding-left:10px;margin:0}
+.tbl{overflow-x:auto;margin-top:18px}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;background:light-dark(#ebe6db,#232720)}
+.meter{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 5em;gap:8px 12px;align-items:center;margin-top:10px}
+.meter .bar{height:16px;border-radius:6px;background:light-dark(#e6e1d6,#2b3029);overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:6px}
+.meter span:last-child{font-weight:700;text-align:right}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:10px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.steps{display:grid;gap:10px;margin-top:18px}
+.step{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+@media(max-width:700px){.step{grid-template-columns:minmax(0,1fr)}}
+.step b{font:700 20px "Pixelify Sans",sans-serif}
+.empty{display:none;padding:30px 0;color:var(--soft)}
+footer{color:var(--soft);font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band hero">
+<div class="wrap">
+<h1>Guía del mundo vivo</h1>
+<p class="lead">La Expansión II hace que el mundo no se quede esperando. Hay expediciones que preparar, comunidades con las que tratar, estaciones que cambian la tierra, y un director que decide cuándo toca respirar y cuándo toca correr. La Expansión III, «Extinción», añade una sola vida por personaje, vehículos escasos que hay que mantener, un mundo que avanza hacia la extinción y cuatro jefes que hay que estudiar antes de enfrentarlos.</p>
+<div class="ladder" id="ladder"></div>
+<p style="margin-top:14px;font-size:14px">Así reparte el World Director los desastres, las noches especiales y las invasiones: multiplica su probabilidad según cómo esté el mundo. Consúltalo con <code>/uhc director</code>.</p>
+</div>
+</header>
+
+<nav aria-label="Secciones"><div class="wrap">
+<div class="scroll"><a href="#muerte">Una vida</a><a href="#vehiculos">Vehículos</a><a href="#extincion">Extinción</a><a href="#expedicion">Expediciones</a><a href="#lesiones">Lesiones</a><a href="#defensas">Defensas</a><a href="#electricidad">Electricidad</a><a href="#enemigos">Enemigos y jefes</a><a href="#facciones">Facciones</a><a href="#estructuras">Estructuras</a><a href="#estaciones">Estaciones</a><a href="#especializaciones">Especializaciones</a><a href="#mundo">Mundo vivo</a><a href="#comandos">Comandos</a></div>
+<input id="q" type="search" placeholder="Buscar objeto, enemigo o sistema" aria-label="Buscar objeto, enemigo o sistema">
+</div></nav>
+
+<p class="empty band" id="none">No hay nada que coincida con la búsqueda.</p>
+
+<section class="band cat" id="muerte"><div class="wrap">
+<h2>Solo tienes una vida</h2>
+<p>En Nightmare, morir termina tu personaje: da igual la causa, la dimensión o el equipo. El servidor lo apunta en cuanto ocurre y lo guarda en disco al momento, así que un cierre inesperado no lo deshace. Consulta tu estado con <code>/uhc fate info</code>.</p>
+<div class="grid" id="g-fate"></div>
+<h3 style="margin-top:34px">Cuándo estás en peligro</h3>
+<div class="tbl"><table class="stack"><thead><tr><th>Situación</th><th>Qué significa</th></tr></thead><tbody id="danger"></tbody></table></div>
+</div></section>
+
+<section class="band cat" id="vehiculos"><div class="wrap">
+<h2>Un motor es un lujo que hace ruido</h2>
+<p>Hay motos y camionetas, pero no se fabrican: se encuentran en campamentos, instalaciones industriales y búnkeres, casi siempre estropeadas. Cada una tiene hasta diez piezas que se gastan, gasta combustible que escasea y hace un ruido que oyen todos los monstruos de la zona.</p>
+<div class="two">
+<div>
+<h3>Los dos vehículos</h3>
+<div class="tbl"><table class="stack"><thead><tr><th>Dato</th><th>Motocicleta</th><th>Camioneta</th></tr></thead><tbody id="vkind"></tbody></table></div>
+</div>
+<div>
+<h3>Cómo se maneja</h3>
+<div class="tbl"><table class="stack"><thead><tr><th>Acción</th><th>Cómo</th></tr></thead><tbody id="vctl"></tbody></table></div>
+<p style="font-size:14px;color:var(--soft)">Todo lo que se hace con el vehículo parado requiere las <b>herramientas de mecánico</b> en el inventario (hierro, pepitas de hierro y un palo).</p>
+</div>
+</div>
+<h3 style="margin-top:34px">Cómo los encuentras</h3>
+<p>Como mucho hay uno por región de 512 × 512 bloques y 24 en todo el mundo. Un vehículo destruido no se repone.</p>
+<div class="grid" id="g-found"></div>
+<h3 style="margin-top:34px">Piezas y repuestos</h3>
+<p>Cada pieza va de 0 (rota) a 100. Las averías siempre tienen una causa: terreno, calor, agua, choques o desgaste.</p>
+<div class="tbl"><table class="stack"><thead><tr><th>Pieza</th><th>Si falla</th><th>Se gasta con</th><th>Se repara con</th></tr></thead><tbody id="parts"></tbody></table></div>
+<div class="grid" id="g-fail"></div>
+<h3 style="margin-top:34px">El suelo manda</h3>
+<div class="tbl"><table class="stack"><thead><tr><th>Suelo</th><th>Velocidad</th><th>Agarre</th><th>Consumo</th><th>Desgaste</th></tr></thead><tbody id="terrain"></tbody></table></div>
+<p style="font-size:14px;color:var(--soft);margin-top:10px">La moto nota más el mal terreno y la camioneta, menos. Las cuestas quitan hasta un 40 % de potencia, y la lluvia y la tormenta bajan el agarre.</p>
+<h3 style="margin-top:34px">Mejoras: no cabe todo</h3>
+<p>La moto tiene 2 huecos y soporta 3 de peso; la camioneta, 5 huecos y 7 de peso. Cada punto de peso quita un 2,5 % de velocidad y sube un 4 % el consumo. Solo se monta un juego de neumáticos. Las mejoras se fabrican; los vehículos encontrados no traen ninguna.</p>
+<div class="grid" id="g-up"></div>
+<h3 style="margin-top:34px">Lo que oyen los monstruos</h3>
+<div class="grid" id="g-noise"></div>
+</div></section>
+
+<section class="band cat" id="extincion"><div class="wrap">
+<h2>El mundo avanza hacia la extinción</h2>
+<p>El nivel de amenaza ya no sube solo con el tiempo. Cada 10 segundos el mundo se puntúa de 0 a 110 según lo que habéis hecho, y la etapa abre los niveles de amenaza altos. Cada factor tiene un tope, así que ninguno basta solo: sobrevivir mucho tiempo sin explorar ni progresar se queda en supervivencia avanzada. Mírala con <code>/uhc threat</code>.</p>
+<div class="steps" id="eras"></div>
+<div class="two" style="margin-top:20px">
+<div><h3>Qué puntúa</h3><div id="score"></div></div>
+<div><h3>Cómo llega</h3>
+<ul>
+<li>El nivel sube o baja de uno en uno, como mucho cada 2 días: la extinción no llega de golpe.</li>
+<li>Si el mundo se calma, la etapa también baja (8 puntos por debajo del umbral).</li>
+<li>Las regiones tranquilas van un nivel por debajo; las muy peligrosas o en territorio hostil, uno por encima.</li>
+<li>Al cambiar de etapa sale un aviso para todos con una pista.</li>
+<li>Invasiones, desastres, noches especiales y variantes de los monstruos crecen con el nivel.</li>
+</ul></div>
+</div>
+<div class="grid" id="g-ext"></div>
+<h3 style="margin-top:34px">Perfiles de dificultad</h3>
+<p>Una configuración nueva nace en Nightmare. Los perfiles cambian 25 opciones de mecánica (muerte, supervivencia, escasez, amenazas, jefes y progresión), no solo un multiplicador. Un administrador los aplica con <code>/uhc config preset &lt;perfil&gt;</code>: primero enseña qué va a cambiar y solo lo aplica con <code>confirm</code>.</p>
+<div class="tbl"><table class="stack"><thead><tr><th>Perfil</th><th>Multiplicador</th><th>Muerte</th><th>Qué cambia</th></tr></thead><tbody id="profiles"></tbody></table></div>
+</div></section>
+
+<section class="band cat" id="expedicion"><div class="wrap">
+<h2>Lo que llevas a la espalda pesa</h2>
+<p>Todo pesa: los bloques, el metal, el equipo. La armadura cuenta la mitad. Cargas 60 kg más lo que dé tu mochila; por encima de eso, la sobrecarga te frena. Mira tu carga con <code>/uhc weight</code>.</p>
+<div class="two">
+<div>
+<h3>Sobrecarga</h3>
+<div id="over"></div>
+<p class="tip" style="margin-top:14px">El nivel I apenas castiga. A partir del II tampoco puedes saltar igual: deja la piedra en casa.</p>
+</div>
+<div>
+<h3>Llevar la mochila</h3>
+<div class="tbl"><table class="stack"><thead><tr><th>Acción</th><th>Cómo</th></tr></thead><tbody>
+<tr><td>Abrirla en la mano</td><td>Clic derecho</td></tr>
+<tr><td>Ponértela</td><td>Agachado + clic derecho</td></tr>
+<tr><td>Abrir la que llevas puesta</td><td>Tecla <b>B</b></td></tr>
+<tr><td>Quitártela</td><td>Agachado + B</td></tr>
+<tr><td>Ponerle una mejora</td><td>Mesa de crafteo: mochila + mejora</td></tr>
+</tbody></table></div>
+<p style="font-size:14px;color:var(--soft)">Al morir se cae, salvo con <code>keepInventory</code> o <code>backpacks.dropOnDeath = false</code>.</p>
+</div>
+</div>
+<div class="grid" id="g-packs"></div>
+<h3 style="margin-top:34px">Cocina y conservas</h3>
+<p>Los alimentos nuevos usan los mismos nutrientes, deterioro y riesgo de siempre. La diferencia está en cuánto aguantan en la mochila.</p>
+<div id="food"></div>
+<div class="grid" id="g-camp"></div>
+</div></section>
+
+<section class="band cat" id="lesiones"><div class="wrap">
+<h2>Un golpe fuerte deja marca</h2>
+<p>Se suman a las heridas, el sangrado, las fracturas de pierna y la infección que ya había. Un golpe pequeño no lesiona. La guía médica tiene el detalle de cada enfermedad.</p>
+<div class="tbl"><table class="stack"><thead><tr><th>Lesión</th><th>Cómo te la haces</th><th>Qué te hace</th><th>Cómo se trata</th></tr></thead><tbody id="inj"></tbody></table></div>
+<div class="grid" id="g-med"></div>
+</div></section>
+
+<section class="band cat" id="defensas"><div class="wrap">
+<h2>Un refugio se defiende por capas</h2>
+<p>Los monstruos que asedian buscan el bloque más barato de romper en dirección a ti. Cada capa que cueste más les da tiempo a tus trampas.</p>
+<div class="grid" id="g-def"></div>
+<h3 style="margin-top:34px">Cómo aguanta cada material los desastres</h3>
+<div class="tbl"><table class="stack"><thead><tr><th>Desastre</th><th>Qué rompe</th><th>Qué resiste</th></tr></thead><tbody id="integ"></tbody></table></div>
+</div></section>
+
+<section class="band cat" id="electricidad"><div class="wrap">
+<h2>La energía es una red de cobre</h2>
+<p>Los cables de cobre unen generadores, baterías y aparatos que se tocan. La energía se mide en unidades (U). Los aparatos tiran primero de los generadores y después de las baterías. Clic derecho en un generador o batería para ver su estado.</p>
+<div class="steps" id="tiers"></div>
+<div class="grid" id="g-power"></div>
+<p class="tip" style="margin-top:20px">Todo se desgasta con el uso. Pasada la mitad de su vida puede averiarse, y las tormentas averían lo que está a la intemperie. Averiado no funciona hasta que lo arreglas con el kit de mantenimiento.</p>
+</div></section>
+
+<section class="band cat" id="enemigos"><div class="wrap">
+<h2>Enemigos con un truco cada uno</h2>
+<p>Cada zombi especial y cada criatura tiene su forma de cazar y su debilidad. Los jefes no salen solos: hay que despertarlos o encontrarlos en su guarida.</p>
+<div class="grid" id="g-z"></div>
+<div class="grid" id="g-cr"></div>
+<h3 style="margin-top:34px">Jefes</h3>
+<p>Los cuatro anuncian sus ataques peligrosos con una preparación visible. Tras un ataque fuerte, o cuando les rompes una defensa, quedan aturdidos: no se mueven ni atacan, y reciben ×1,5 de daño. Al cambiar de fase se quedan quietos 1,5 s rugiendo.</p>
+<div class="grid" id="g-boss"></div>
+<h3 style="margin-top:34px">Investiga antes de luchar</h3>
+<p>Cada jefe tiene un documento que explica sus debilidades.</p>
+<div class="tbl"><table class="stack"><thead><tr><th>Documento</th><th>Dónde</th><th>Jefe</th></tr></thead><tbody id="bossdocs"></tbody></table></div>
+</div></section>
+
+<section class="band cat" id="facciones"><div class="wrap">
+<h2>Cada comunidad recuerda lo que haces</h2>
+<p>Hay seis facciones: comunidad, comerciantes, milicia, saqueadores (hostiles desde el principio), científicos y exploradores. Cada una tiene territorio, recursos y una reputación contigo de −100 (hostil) a 100 (aliada). Mírala con <code>/uhc faction</code>.</p>
+<div class="two">
+<div><h3>Qué mueve la reputación</h3><div id="rep"></div>
+<p style="font-size:14px;color:var(--soft);margin-top:12px">Los aliados de esa facción lo notan a la mitad, y sus enemigos un tercio al revés: matar saqueadores te gana respeto entre los demás.</p></div>
+<div><h3>Cómo tratar con ellos</h3>
+<div class="tbl"><table class="stack"><thead><tr><th>Quieres</th><th>Haz esto</th></tr></thead><tbody>
+<tr><td>Comerciar</td><td>Clic. Los precios dependen de la reputación; con quien te odia no hay trato</td></tr>
+<tr><td>Hablar, curarte o reparar</td><td>Agachado y de frente</td></tr>
+<tr><td>Un encargo</td><td>Al hablar: traer objetos, matar monstruos cerca o, si está enfermo, una medicina. Caduca a los 3 días</td></tr>
+<tr><td>Que te sigan</td><td>Silbato (3 pepitas de hierro y una cuerda): como mucho 3, si te aprecian</td></tr>
+<tr><td>Robar</td><td>Agachado, mano vacía y por la espalda. Con testigos de su facción, te atacan</td></tr>
+</tbody></table></div></div>
+</div>
+<div class="grid" id="g-npc"></div>
+</div></section>
+
+<section class="band cat" id="estructuras"><div class="wrap">
+<h2>Cada ruina guarda un secreto</h2>
+<p>Aparecen al generar chunks nuevos. Cada una tiene una zona restringida tras un cierre blindado que solo abre su llave, una sala oculta tras un ladrillo agrietado y documentos que cuentan qué pasó y dónde buscar. Leer un documento por primera vez da experiencia. Búscalas con <code>/locate structure ultrahardcore:&lt;tipo&gt;</code>.</p>
+<div class="grid" id="g-str"></div>
+</div></section>
+
+<section class="band cat" id="estaciones"><div class="wrap">
+<h2>Cada estación cambia la tierra</h2>
+<p>Cada estación dura 8 días y el mundo empieza a mediados de primavera. Al cambiar sale un aviso; <code>/uhc season</code> dice en qué día estás.</p>
+<div class="grid" id="g-sea"></div>
+<h3 style="margin-top:34px">Los animales también lo notan</h3>
+<div class="grid" id="g-eco"></div>
+</div></section>
+
+<section class="band cat" id="especializaciones"><div class="wrap">
+<h2>Una especialización, con su precio</h2>
+<p>Lee su manual (receta sin forma) cuando la rama de habilidades de la que depende llegue al nivel 3. El rango sube con esa rama: 1 al elegirla, 2 con nivel 6 y 3 con nivel 9. Leer otro manual te cambia de especialización. Aparece en la pantalla de habilidades (tecla K) y en <code>/uhc spec</code>.</p>
+<div class="grid" id="g-spec"></div>
+</div></section>
+
+<section class="band cat" id="mundo"><div class="wrap">
+<h2>El mundo recuerda y reacciona</h2>
+<p>El World Director lleva la tensión del mundo (0-100). Sube con cada desastre, invasión, noche especial, muerte, combate y asalto, y baja sola unos 25 puntos al día. De ella sale la fase de la cabecera.</p>
+<div class="two">
+<div><h3>Qué sube la tensión</h3><div id="tension"></div></div>
+<div><h3>Qué más tiene en cuenta</h3>
+<ul>
+<li>Si hay jugadores malheridos o enfermos, llegan menos amenazas.</li>
+<li>Procura no repetir el mismo tipo de acontecimiento dos días seguidos.</li>
+<li>Cuanto más mundo has explorado y más facciones te odian, algo más de actividad.</li>
+<li>En invierno el frío frena a las hordas: menos invasiones.</li>
+<li>La calma no dura siempre: a los 3 días se acelera un poco.</li>
+<li>Al empezar la recuperación avisa en pantalla: es el momento de curarse y reparar.</li>
+</ul></div>
+</div>
+<div class="grid" id="g-world"></div>
+<h3 style="margin-top:34px">Todo está conectado</h3>
+<p>Ningún sistema va por libre. Estos son algunos de los cruces que te vas a encontrar:</p>
+<div class="tbl"><table class="stack"><thead><tr><th>Cuando…</th><th>…pasa esto</th></tr></thead><tbody id="links"></tbody></table></div>
+</div></section>
+
+<section class="band cat" id="comandos"><div class="wrap">
+<h2>Comandos y teclas</h2>
+<div class="tbl"><table class="stack"><thead><tr><th>Comando o tecla</th><th>Para qué</th></tr></thead><tbody id="cmds"></tbody></table></div>
+<p style="font-size:14px;color:var(--soft);margin-top:14px">Todo se activa, desactiva y ajusta en <code>config/ultrahardcore/server.json</code>: cada sistema tiene su sección.</p>
+</div></section>
+
+<footer class="band"><div class="wrap">Ultra Hardcore 0.2.0 · Expansión II «Mundo vivo» y Expansión III «Extinción». Lo que no se ha podido probar aún dentro del juego (conducción, combates con los jefes, animaciones, colores de las estaciones) puede necesitar ajustes.</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const card=(o,body)=>`<article class="card" data-q="${esc((o.n+' '+(o.s||'')+' '+body).replace(/<[^>]+>/g,' ').toLowerCase())}"><header><span class="face" style="background:${o.c}">${esc(o.i)}</span><div><h3>${esc(o.n)}</h3><span class="sub">${esc(o.s||'')}</span></div></header>${body}</article>`;
+const list=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+const cards=(id,arr)=>{$(id).innerHTML=arr.map(o=>card(o,list(o.l)+(o.tip?`<p class="tip">${o.tip}</p>`:''))).join('')};
+const rows=(id,arr)=>{$(id).innerHTML=arr.map(r=>`<tr>${r.map((x,i)=>`<td>${i?x:`<b>${x}</b>`}</td>`).join('')}</tr>`).join('')};
+const meter=(id,arr,max,col,unit)=>{$(id).innerHTML=arr.map(([n,v,l])=>`<div class="meter"><span>${n}</span><div class="bar"><i style="width:${v/max*100}%;background:${col}"></i></div><span>${l||v+(unit||'')}</span></div>`).join('')};
+
+$('ladder').innerHTML=[['×1,3','Calma','Poca tensión. Los acontecimientos son algo más probables para que la calma no dure siempre','#3f6b33',110],['×1','Tensión','Tensión media. Cada sistema usa su probabilidad normal','#8a6d22',135],['×0,35','Peligro','Amenaza en curso o tensión alta. No se amontonan amenazas','#a8351f',165],['×0,3','Recuperación','Al menos 1 día tras el peligro. Sin invasiones: tiempo para curarse y reparar','#2f5f73',125]]
+.map(([n,t,d,c,h])=>`<div class="lv" style="background:${c};min-height:${h}px"><b>${n}</b><strong>${t}</strong><span>${d}</span></div>`).join('');
+
+meter('over',[['Nivel I · 100 %',100,'leve'],['Nivel II · 135 %',135,'sin salto'],['Nivel III · 175 %',175,'−25 % vel.']],175,'var(--amber)');
+
+cards('g-packs',[
+{n:'Mochila pequeña',s:'2 filas · +10 kg',i:'P',c:'#7a5a36',l:['1 hueco de mejora']},
+{n:'Mochila de exploración',s:'3 filas · +25 kg',i:'Ex',c:'#5f7a3a',l:['El contenido pesa un 15 % menos','2 huecos de mejora']},
+{n:'Mochila militar',s:'4 filas · +30 kg',i:'M',c:'#4f5a3a',l:['+2 de armadura','3 huecos de mejora']},
+{n:'Mochila médica',s:'3 filas · +15 kg',i:'+',c:'#a83a32',l:['El material médico no pesa','Las heridas sanan un 25 % más rápido','2 huecos de mejora']},
+{n:'Mochila de expedición',s:'5 filas · +45 kg',i:'E',c:'#6b4a2a',l:['La más grande','3 huecos de mejora']},
+{n:'Mejoras',s:'Se combinan con la mochila',i:'↑',c:'#8a6d22',l:['<b>Bolsillos</b>: +1 fila (máx. 6)','<b>Armazón</b>: capacidad ×1,3','<b>Acolchado</b>: la mitad del agotamiento por sobrecarga']}]);
+
+$('food').innerHTML=`<div class="tbl"><table class="stack"><thead><tr><th>Alimento</th><th>Cómo se hace</th><th>Aguanta</th><th>Notas</th></tr></thead><tbody>${[
+['Cecina y fruta seca','Secadero al aire libre con carne cruda o fruta (las algas dan algas secas)','10 días fresca, se estropea a los 18','Ligeras; la cecina tiene un riesgo pequeño'],
+['Carne y pescado ahumados','Ahumadero, con la pieza ya cocinada','8 / 14 días','—'],
+['Salazón de carne y pescado','Sal + pieza cruda','14 / 24 días','Riesgo pequeño'],
+['Sal','Agua + cuenco = salmuera; al horno, 2 de sal','—','—'],
+['Latas de carne, verduras y guiso','Lata vacía (pepitas de hierro) + comida','No caducan','El guiso es comida completa y calienta'],
+['Ración militar','Cecina, fruta seca, pan, sal y papel','No caduca','Los 3 nutrientes, ligera'],
+['Comida deshidratada','Cecina, fruta seca, trigo y papel','No caduca','La más ligera'],
+['Comida de expedición y sopa de pescado','En cuenco','Como un guiso','Calientan e hidratan']].map(r=>`<tr>${r.map((x,i)=>`<td>${i?x:`<b>${x}</b>`}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+
+cards('g-camp',[
+{n:'Nevera de hielo',s:'27 casillas',i:'N',c:'#3a7a9a',l:['Con hielo, la comida se estropea un 75 % más despacio','Hielo: 1 día de frío; compacto: 3; azul: 9','Sin hielo es un cofre normal']},
+{n:'Saco de dormir',s:'Cama portátil',i:'S',c:'#5a6a3a',l:['Se duerme en cualquier sitio','No fija la reaparición','El frío te quita la mitad de sueño']},
+{n:'Tienda de campaña',s:'Cama y refugio',i:'T',c:'#6b7a2a',l:['Fija la reaparición','Protege mucho del frío (×0,25) y de la humedad']},
+{n:'Hornillo de campaña',s:'Calor portátil',i:'H',c:'#c8632a',l:['Calienta como una fuente de calor','Gasta cualquier combustible de horno','Clic con la mano vacía: encender o apagar; agachado: combustible que queda']},
+{n:'Bidón de combustible',s:'Gasolina',i:'B',c:'#8a2a22',l:['Arde 3200 ticks, el doble que el carbón','Mueve los generadores de gasolina']},
+{n:'Preparar una expedición',s:'Lista de equipo',i:'!',c:'#5f8a3a',l:['Comida que no caduca, medicina, hornillo y combustible, saco o tienda','Kit de mantenimiento para herramientas y máquinas','Nieve: forros de lana y comida caliente. Desierto y jungla: forros ligeros y agua purificada','Minas: kit médico avanzado y férulas'],tip:'Una inundación o un tsunami apaga el hornillo y arrastra sacos y tiendas: acampa en alto.'}]);
+
+rows('inj',[
+['Quemadura I-III','Fuego, lava, explosiones','III: debilidad. II-III sin cubrir: riesgo de infección','Crema para quemaduras: la cubre y sana el doble de rápido'],
+['Contusión I-III','Golpes cuerpo a cuerpo fuertes, aplastamiento, explosiones','Atacas y te mueves más despacio','Se cura sola; descansar y el kit avanzado la alivian'],
+['Brazo fracturado','Aplastamiento o golpe muy fuerte','Picas y pegas mucho más lento','Férula o kit avanzado: solo se cura entablillado'],
+['Conmoción I-III','Explosiones','Náuseas a ratos; III: fatiga al picar','Se cura sola; descansar ayuda']]);
+
+cards('g-med',[
+{n:'Estación médica',s:'Bloque',i:'+',c:'#a83a32',l:['Clic derecho: diagnóstico','Cura el doble de rápido a quien esté cerca','Con corriente, ×1,5 más']},
+{n:'Camilla',s:'Bloque',i:'C',c:'#8a5a4a',l:['Tumbado en ella curas un 50 % más rápido']},
+{n:'Kit quirúrgico',s:'Junto a una estación médica',i:'Q',c:'#6b6a72',l:['Reduce las fracturas a la mitad','Cierra heridas y corta hemorragias']},
+{n:'Kit médico avanzado',s:'Para expediciones',i:'K',c:'#9a3a5a',l:['Entablilla el brazo y alivia las contusiones']},
+{n:'Antitoxina',s:'Glándula ácida de la Matriarca',i:'A',c:'#5a8a2a',l:['Cura el veneno y la fiebre']}]);
+
+cards('g-def',[
+{n:'Barricada y tablones reforzados',s:'Madera para cerrar huecos',i:'B',c:'#7a5a36',l:['Lo reforzado tarda el triple en romperse','Arde mucho menos que la madera normal']},
+{n:'Puerta reforzada',s:'Mecánica',i:'P',c:'#6b4a2a',l:['La abres tú; los monstruos no la tratan como puerta de madera']},
+{n:'Vidrio blindado',s:'Ventana',i:'V',c:'#3a7a9a',l:['Solo la rompen los monstruos fuertes','Aguanta desastres; las arañas no trepan por él']},
+{n:'Alambre de púas',s:'Trampa',i:'A',c:'#6b6a72',l:['Frena y hiere a quien se mueve dentro']},
+{n:'Trampa de pinchos',s:'Trampa',i:'T',c:'#8a2a22',l:['Daño al pisarla, más si caen encima','Agachado no te hace nada']},
+{n:'Cepo',s:'Trampa',i:'C',c:'#5a4a3a',l:['Atrapa, hiere y lesiona una pierna','Clic derecho para rearmarlo']},
+{n:'Alarma',s:'Mecánica',i:'!',c:'#c8322a',l:['Detecta hostiles, suena y da señal de redstone','Avisa de la dirección a los jugadores cercanos','Con corriente, el doble de radio']},
+{n:'Puesto de vigía',s:'Mecánica',i:'O',c:'#8a6d22',l:['Con alguien de guardia al lado, los hostiles del radio brillan','Más alto, más radio']},
+{n:'Placa de quitina',s:'De la Matriarca',i:'Q',c:'#4a3a5a',l:['Muro que nadie rompe ni trepa y que aguanta los desastres']}]);
+
+rows('integ',[
+['Incendio','Madera nueva; tiendas y sacos enseguida','Lo reforzado arde mucho menos'],
+['Terremoto','La mampostería agrietada se desmorona','Lo reforzado no se mueve'],
+['Inundación','Cultivos, tierra (barro), tiendas, sacos, lana; cortocircuitos; apaga hornillos y hogueras','Lo que está en alto'],
+['Tornado','Tiendas, barricadas y madera','Lo reforzado']]);
+
+$('tiers').innerHTML=[['Improvisada','Trampas y barricadas','Madera, hierro básico','#7a5a36'],['Mecánica','Alarma, vigía, puerta reforzada','Redstone y hierro','#8a6d22'],['Eléctrica','Cobre, generadores, baterías, aparatos','Cobre, hierro y redstone','#c8632a'],['Industrial','Diésel, cámaras, cerraduras','Azufre, oro, observadores','#a8351f'],['Avanzada','Panel solar, batería avanzada, torreta','Hierro meteórico y aleación: solo de la exploración','#4a3a5a']]
+.map(([t,a,b,c])=>`<div class="step" style="border-left:6px solid ${c}"><b>${t}</b><span>${a}</span><span>${b}</span></div>`).join('');
+
+cards('g-power',[
+{n:'Generador de gasolina',s:'Eléctrica · 30 U/s',i:'G',c:'#c8632a',l:['Funciona con bidones de combustible','Su ruido atrae a los hostiles cercanos']},
+{n:'Aerogenerador',s:'Eléctrica',i:'A',c:'#8aa3ad',l:['Más energía cuanto más alto y con temporal','Necesita cielo abierto']},
+{n:'Generador diésel',s:'Industrial · 60 U/s',i:'D',c:'#5a4a3a',l:['Bidones de diésel: gasolina + azufre de los volcanes']},
+{n:'Panel solar',s:'Avanzada',i:'S',c:'#2f5f73',l:['Al máximo a mediodía y con cielo despejado','Nada de noche ni bajo techo; las tormentas lo averían']},
+{n:'Generador geotérmico',s:'Núcleo de magma del Coloso',i:'Ge',c:'#a8351f',l:['Energía constante junto a la lava']},
+{n:'Baterías',s:'20 000 U · avanzada 150 000 U',i:'B',c:'#3f6b33',l:['La avanzada pide aleación de las cámaras de desafío','Recargan la linterna']},
+{n:'Reflector',s:'Eléctrica',i:'R',c:'#e8a02a',l:['Luz 15 y deja ver a los hostiles de su radio']},
+{n:'Radio',s:'Eléctrica',i:'Ra',c:'#6b6a72',l:['Avisa de cada desastre que empieza: tipo, distancia y dirección']},
+{n:'Refrigerador',s:'Eléctrica',i:'Rf',c:'#3a7a9a',l:['La nevera con corriente: no gasta hielo mientras haya energía']},
+{n:'Valla electrificada',s:'Eléctrica',i:'V',c:'#c8a02a',l:['Descarga y empuja a quien la toca, también a los animales']},
+{n:'Linterna recargable',s:'Eléctrica',i:'L',c:'#d9a91e',l:['En la mano alumbra donde miras: 10 min de carga','Se recarga sobre una batería o un generador']},
+{n:'Cámara de vigilancia',s:'Industrial',i:'Cá',c:'#2a2d33',l:['Marca a los hostiles a través de las paredes y avisa en silencio']},
+{n:'Cerradura electrónica',s:'Industrial',i:'Ce',c:'#4f5a6a',l:['Solo la abre su dueño; da señal a la puerta de hierro de al lado']},
+{n:'Torreta automática',s:'Avanzada',i:'To',c:'#8a2a22',l:['Con flechas y energía dispara al hostil más cercano que vea','Está a la intemperie: las tormentas la averían']}]);
+
+cards('g-z',[
+{n:'Zombi blindado',s:'Zombi especial',i:'Bl',c:'#5a6470',l:['Lento, armadura 10, no le afecta el sol'],tip:'Flechas ×0,25 y explosiones ×0,5, pero las hachas le hacen ×1,6.'},
+{n:'Zombi demoledor',s:'Zombi especial',i:'De',c:'#8a5a2c',l:['Rompe muros reforzados y lanza por los aires'],tip:'Proyectiles ×2: mátalo antes de que llegue al muro.'},
+{n:'Zombi tóxico',s:'Zombi especial',i:'Tx',c:'#5a8a2a',l:['Envenena y sube la fiebre','Al morir deja una nube venenosa'],tip:'Fuego ×2. No lo remates cuerpo a cuerpo.'},
+{n:'Zombi acechador',s:'Zombi especial',i:'Ac',c:'#2a2d33',l:['Invisible en la oscuridad a más de 5 bloques','Se abalanza y ralentiza'],tip:'La luz lo delata.'},
+{n:'Zombi comandante',s:'Zombi especial',i:'Co',c:'#8f1d1d',l:['Da fuerza y velocidad a los zombis de 16 bloques y les pasa su objetivo'],tip:'Si cae, la tropa se dispersa debilitada.'}]);
+
+cards('g-cr',[
+{n:'Excavador',s:'Subterráneo',i:'Ex',c:'#5a4a3a',l:['Caza por vibraciones'],tip:'Agachado y quieto, no te sigue.'},
+{n:'Sombrío',s:'Subterráneo',i:'So',c:'#2a2d33',l:['Huye de la luz (9 o más) y se quema con luz fuerte']},
+{n:'Emboscador',s:'Subterráneo',i:'Em',c:'#4a3a5a',l:['Espera quieto y salta a 4 bloques; ralentiza']},
+{n:'Abisal',s:'Profundidades',i:'Ab',c:'#1f3a52',l:['Grande, 50 de vida; sus mordiscos abren heridas']},
+{n:'Merodeador nocturno',s:'Superficie',i:'Me',c:'#3a2d4a',l:['Solo de noche; arde de día']},
+{n:'Perro infectado',s:'Superficie',i:'Pi',c:'#6b5a3a',l:['Contagia fiebre y convierte animales al matarlos','Va hacia las zonas con animales']},
+{n:'Cazador en manada',s:'Superficie',i:'Cm',c:'#5a3a2a',l:['Comparte objetivo con su manada'],tip:'Solo, huye: sepáralos.'},
+{n:'Sabueso de escarcha',s:'Llega con las ventiscas',i:'Se',c:'#3a7a9a',l:['Congela; se va cuando acaba la ventisca']}]);
+
+cards('g-boss',[
+{n:'Matriarca de la colmena',s:'Jefe · bajo tierra, en la colmena',i:'MC',c:'#4a3a5a',l:['Guarda su colmena; también se despierta usando el cebo sin cielo y bajo el nivel del mar','Cada nido vivo le quita un 15 % del daño (hasta un 45 %) y la cura; en la fase 3 ya no','Romper un nido o acercarte a menos de 10 la atrae, y suelta crías','Las criaturas cercanas atacan a su objetivo; no se aleja más de 16 bloques','Fase 2 (60 %): pare crías. Fase 3 (25 %): frenesí y aura venenosa','Recompensa: quitina y glándula ácida'],tip:'Rompe los nidos primero. Fuego ×2 y por la espalda ×1,5.'},
+{n:'Coloso ceniciento',s:'Jefe · volcanes y zonas industriales',i:'CC',c:'#a8351f',l:['Sale con una erupción o con su huevo; desde el nivel 4 también en las fábricas','Puñetazo que lanza, onda de choque anunciada (levanta los brazos) y proyectil de magma','Si no te alcanza o le disparas desde lejos, salta sobre ti','Derriba los muros que le cierran el paso','Fase 1: costra que para los proyectiles. Fase 2 (50 %): sin costra. Fase 3 (20 %): aura de fuego','Recompensa: núcleo de magma (generador geotérmico)'],tip:'La cabeza, con la costra rota, recibe el doble. Tras la onda se queda sin aire. Inmune al fuego; desde la fase 2, el agua le hace ×2.'},
+{n:'El Abisal',s:'Jefe · profundidades · 260 de vida',i:'Ab',c:'#1f3a52',l:['Es ciego: caza por vibraciones (pasos, ruido, vehículos, explosiones, impactos y luz fuerte cerca)','A 4 bloques ataca; más lejos va a mirar, y se equivoca más cuanto más lejos','Las explosiones profundas (bajo y = 0, amenaza 3 o más) pueden despertarlo; lo atraen desde 64 bloques','Fase 2: excava la roca natural hacia lo que oye. Fase 3: alarido anunciado que daña y ciega de cerca','Recompensa: tímpano abisal y fragmentos de eco'],tip:'Agachado o quieto no dejas pasos. Una bola de nieve o el señuelo de eco (tímpano, 2 de cobre y redstone; 24 bloques) lo despistan. Una explosión a menos de 6 bloques lo aturde 4 s. Mientras escucha y con fuego recibe ×1,5.'},
+{n:'El Experimento',s:'Jefe · laboratorios · 320 de vida',i:'Ex',c:'#5a8a2a',l:['Desde el nivel 4 puede estar en la celda de los laboratorios, y rompe barrotes y cristal para salir','Con placas recibe la mitad; solo las rompen golpes de 5 o más y explosiones, y al romperse queda aturdido 2 s','Se adapta al daño que más recibe (hasta un 60 % de resistencia)','Se regenera tras 5 s sin daño, de una reserva limitada; ardiendo o en la fase 3, no','Estallido tóxico anunciado (se hincha 1,5 s) y salto con golpe','Recompensa: muestra mutágena y antitoxina'],tip:'Cambia de arma para quitarle la adaptación y usa explosivos contra las placas. Muestra, antitoxina y dos frascos dan el suero adaptativo: resistencia 60 s y regeneración 10 s, a cambio de hambre y náuseas.'}]);
+
+rows('bossdocs',[
+['Notas del entomólogo','Restos de la colmena; alijos de campamento','Matriarca'],
+['Parte de la fundición','Oficina de la instalación industrial','Coloso'],
+['Informe de la galería 7','Caja fuerte de la instalación industrial','Abisal'],
+['Expediente S-12','Oficina del laboratorio','Experimento']]);
+
+meter('rep',[['Cumplir un encargo',15,'+15'],['Ayudar',8,'+8'],['Comerciar',1,'+1'],['Encargo fallido',6,'−6'],['Atacar',10,'−10'],['Robar (si te pillan)',20,'−20'],['Matar',35,'−35']],35,'var(--moss)');
+document.querySelectorAll('#rep .meter').forEach((m,i)=>{if(i>2)m.querySelector('i').style.background='var(--blood)'});
+
+cards('g-npc',[
+{n:'Médico',s:'Superviviente',i:'Md',c:'#a83a32',l:['Vende vendas, antisépticos, analgésicos y antibióticos; compra glándulas ácidas','Te cura heridas, infección, fiebre y veneno (gratis entre aliados)']},
+{n:'Mecánico',s:'Superviviente',i:'Mc',c:'#6b6a72',l:['Vende kits de mantenimiento y cable','Con algo dañado en la mano, te lo repara']},
+{n:'Soldado',s:'Superviviente',i:'So',c:'#4f5a3a',l:['Vende flechas, escudo y espada','Busca pelea con los monstruos']},
+{n:'Comerciante',s:'Superviviente',i:'Co',c:'#8a6d22',l:['Conservas, antorchas, linterna y batería']},
+{n:'Explorador',s:'Superviviente',i:'Ex',c:'#5f7a3a',l:['Mapas, brújula y catalejo','Te dice el peligro de la zona y dónde hay otra facción']},
+{n:'Agricultor',s:'Superviviente',i:'Ag',c:'#6b8a2a',l:['Pan, zanahorias y semillas']},
+{n:'Científico',s:'Superviviente',i:'Ci',c:'#2f5f73',l:['Panel solar, batería avanzada y antitoxina; compra quitina y núcleos de magma','Avisa de zombis especiales, criaturas y jefes cercanos']},
+{n:'Cazador',s:'Superviviente',i:'Ca',c:'#7a5a36',l:['Cecina, cuero y flechas','Te dice qué animales y depredadores hay cerca']}]);
+
+cards('g-str',[
+{n:'Búnker militar',s:'Subterráneo',i:'Bu',c:'#4f5a3a',l:['Caseta de hormigón; abajo, depósito, cuartel, sala de máquinas y armería blindada','Llave: tarjeta militar en la taquilla del cuartel','Oculto: archivo tapiado tras la sala de máquinas','Enemigos: zombis blindados y un comandante','Vehículo: a veces, en la explanada de grava junto a la caseta','Botín: raciones, munición, armaduras, ballesta pesada, arco largo; lingotes meteóricos y diamantes en el archivo']},
+{n:'Hospital abandonado',s:'Dos plantas',i:'Ho',c:'#a83a32',l:['Recepción, salas con camillas, farmacia, laboratorio y quirófano','Llave de la farmacia en la recepción; almacén tapiado en la primera planta','Enemigos: zombis tóxicos','Botín: vendas, antibióticos, instrumental quirúrgico, botiquín avanzado, antitoxina']},
+{n:'Laboratorio científico',s:'Pozo muy hondo',i:'La',c:'#2f5f73',l:['Celdas de experimentos (una rota), tanque de cultivo, despacho y cámara de muestras','Tarjeta del laboratorio en el despacho; almacén de emergencia tapiado','Enemigos: sombríos, emboscadores y un zombi tóxico; desde el nivel 4, a veces el Experimento','Botín: panel solar, baterías, quitina; cebo de colmena o núcleo de magma en el almacén oculto']},
+{n:'Instalación industrial',s:'Nave',i:'In',c:'#6b5a3a',l:['Cadenas de producción, generadores, oficina en altillo y almacén enrejado','Llave del almacén en la oficina; cuarto tapiado en un rincón','Enemigos: demoledores; desde el nivel 4, a veces el Coloso','Vehículo: a veces una camioneta encerrada en el almacén','Botín: lingotes, cobre, cable, bidones, kits, azufre; herramientas de aleación en el cuarto oculto']},
+{n:'Campamento de supervivientes',s:'Comunidad',i:'Ca',c:'#5f8a3a',l:['Empalizada con alambre y trampas, tiendas, fogata, almacén común y torre de vigía con alarma','3-5 supervivientes que comercian, dan encargos y no desaparecen','Reservas enterradas bajo la tienda del noroeste','Vehículo: a veces aparcado junto a la entrada sur'],tip:'El almacén común es tuyo también si eres amistoso o más. Si no, abrirlo delante de ellos es robar.'},
+{n:'Colmena',s:'Bajo tierra · bosques, llanuras, desiertos, pantanos',i:'Co',c:'#4a3a5a',l:['Pozo de bajada, cámara central y cuatro galerías con nidos','La guarda la Matriarca; si está tranquila pone nidos nuevos (hasta 4)','Restos de exploradores con las notas del entomólogo'],tip:'Cada nido vivo protege y cura a la Matriarca: rómpelos antes de enfrentarte a ella.'}]);
+
+cards('g-sea',[
+{n:'Primavera',s:'Deshielo y vida',i:'Pr',c:'#5f8a3a',l:['Se derriten la nieve y el hielo del invierno','Los cultivos crecen un 50 % más','Los animales salvajes crían solos','Más lluvia, inundaciones y tornados']},
+{n:'Verano',s:'Unos +6 °C',i:'Ve',c:'#c8a02a',l:['Más sed (×1,25)','Los calderos al sol se evaporan','Incendios y sequías el doble de probables; sin ventiscas']},
+{n:'Otoño',s:'Unos −4 °C',i:'Ot',c:'#c8632a',l:['Hojas y hierba amarillean poco a poco','Los animales empiezan a migrar','La caza rinde más: 35 % de carne extra en animales salvajes']},
+{n:'Invierno',s:'Unos −14 °C',i:'In',c:'#3a7a9a',l:['Nieva y se hiela el agua en llanuras y bosques','A la intemperie, cultivos y bayas casi no crecen; bajo techo sí (invernadero)','Ventiscas tres veces más probables; menos invasiones']}]);
+
+cards('g-eco',[
+{n:'Migración',s:'Otoño e invierno',i:'Mi',c:'#6b7a2a',l:['Los animales salvajes se van hacia la zona más cálida a unos 64 bloques','El ganado se queda: con nombre, correa, dueño o en un cercado']},
+{n:'Refugio',s:'Mal tiempo',i:'Re',c:'#4f5a6a',l:['Con tormenta, nevada o desastre, buscan sitio a cubierto']},
+{n:'Depredadores',s:'Cadena alimentaria',i:'De',c:'#8a5a2c',l:['Los lobos salvajes cazan gallinas, cerdos y crías','Un depredador que mata se cura'],tip:'De noche los monstruos también rondan las granjas: protégelas.'},
+{n:'Recuperación',s:'Después de un desastre',i:'Rc',c:'#3f6b33',l:['Incendios, sequías, inundaciones y tsunamis dejan una zona dañada durante 6 días','La tierra quemada vuelve a tener hierba y árboles jóvenes','Las inundaciones dejan barro y luego flores']}]);
+
+cards('g-spec',[
+{n:'Explorador',s:'Rama: exploración',i:'Ex',c:'#5f7a3a',l:['Manual: brújula, mapa y un documento de una estructura','+4 kg de carga, +2 % de velocidad (por rango)','Contra: −1 de armadura']},
+{n:'Ingeniero',s:'Rama: supervivencia',i:'In',c:'#6b6a72',l:['Manual: kit de mantenimiento, cable de cobre y redstone','20 % de no gastar el kit; +5 % al picar','Contra: −15 % de daño a distancia']},
+{n:'Médico',s:'Rama: medicina',i:'Md',c:'#a83a32',l:['Manual: venda estéril, antiséptico y frasco','Las lesiones sanan un 15 % más rápido','Contra: −10 % de daño cuerpo a cuerpo']},
+{n:'Cazador',s:'Rama: combate',i:'Ca',c:'#7a5a36',l:['Manual: cuero, hueso, flecha y piel de conejo','+10 % de daño a animales y criaturas salvajes; 15 % de carne extra','Contra: las lesiones sanan un 15 % más despacio']},
+{n:'Defensor',s:'Rama: resistencia',i:'Df',c:'#4f5a3a',l:['Manual: alambre de espino, tablones reforzados y lingote de hierro','En una invasión o a 32 bloques de su cama: +1 de armadura y +8 % de daño','Contra: −5 kg de carga, −3 % de velocidad']}]);
+
+meter('tension',[['Desastre',18,'18 × nivel'],['Muerte de un jugador',15,'15'],['Invasión',14,'14 × nivel'],['Base dañada',10,'10'],['Noche especial',8,'8 × nivel'],['Evento ambiental',4,'4 × nivel'],['Combate',0.4,'0,4']],18,'var(--blood)');
+
+cards('g-world',[
+{n:'Lugares que recuerda',s:'/uhc places',i:'L',c:'#8a6d22',l:['<b>Refugios</b>: donde duermes','<b>Comunidades</b>: al ver supervivientes con casa','<b>Instalaciones</b>: búnker, laboratorio, fábrica','<b>Ruinas</b>: hospital, minas, barcos hundidos, ciudades antiguas…','<b>Zonas de actividad</b>: donde se pelea mucho']},
+{n:'Regiones',s:'/uhc region',i:'R',c:'#2f5f73',l:['El mundo se divide en regiones de 512 × 512 bloques','Cada una lleva peligro, historial, combates, muertes y recursos restantes','También qué facción la controla, la estación y si se recupera de un desastre']},
+{n:'Los monstruos aprenden',s:'Adaptación',i:'A',c:'#8f1d1d',l:['Se dispersan ante dinamita encendida o un creeper a punto de estallar','Evitan los sitios donde han caído 4 o más de los suyos en 5 minutos','De noche se acercan a las bases muy iluminadas, por la puerta que más usas','Sin objetivo, van a mirar donde ha habido combates o asaltos','De noche rondan los rebaños y las granjas'],tip:'Varía la puerta que usas y no ilumines tu base como un faro.'},
+{n:'Consecuencias',s:'Lo que pasa, se queda',i:'C',c:'#5a4a3a',l:['<b>Base dañada</b>: 12 o más bloques rotos por enemigos en un día','<b>Abandonado</b>: refugio o comunidad sin visitar en 10 días','Una comunidad sin habitantes queda abandonada al momento','<b>Territorio ocupado</b>: donde desaparece una comunidad llegan los saqueadores','Los bosques quemados tardan días en volver']}]);
+
+rows('links',[
+['Hay tormenta','Las máquinas a la intemperie se averían más'],
+['Llega una inundación o un tsunami','Se apagan hornillos y hogueras, y se arrastran sacos y tiendas'],
+['Un superviviente está enfermo','Te pide una medicina como encargo'],
+['Exploras un hospital o un búnker','Encuentras material médico o componentes tecnológicos'],
+['Vences a un jefe','Consigues materiales únicos: quitina, glándula ácida, núcleo de magma'],
+['Comercias con científicos o comerciantes','Consigues paneles solares, baterías y cable'],
+['Cambia la estación','Cambian los cultivos, las bayas, la caza, la sed y los desastres'],
+['Tienes animales cerca','Atraen a depredadores, perros infectados y monstruos nocturnos'],
+['Arde un bosque','La zona tarda días en recuperarse'],
+['Electrificas una valla','Protege tu base de quien la toca'],
+['Tienes una contusión','Atacas más despacio'],
+['Te especializas','Mejoras en lo tuyo, a cambio de un punto débil'],
+['Conduces','El ruido atrae a los monstruos y las rutas muy usadas se vuelven peligrosas'],
+['Llueve o hay tormenta','Los vehículos agarran menos'],
+['Exploras, descubres instalaciones y derrotas jefes','El mundo avanza hacia la extinción'],
+['El mundo llega al nivel de amenaza 4','Las instalaciones nuevas guardan alijos y jefes'],
+['Te desconectas en peligro','Tu cuerpo se queda y puede morir sin ti']]);
+
+rows('cmds',[
+['B','Abrir la mochila puesta (agachado: quitártela)'],
+['K','Pantalla de habilidades, con tu especialización y la estación'],
+['/uhc weight','Tu carga y tu nivel de sobrecarga'],
+['/uhc faction','Territorio en el que estás y tu reputación con cada facción'],
+['/uhc region','Peligro, historial, actividad, recursos y dueño de la región'],
+['/uhc places','Los lugares recordados más cercanos y su estado'],
+['/uhc season','Estación y día de la estación'],
+['/uhc spec','Tu especialización y su rango'],
+['/uhc director','Fase, tensión y probabilidad de cada tipo de acontecimiento'],
+['/uhc perf','Coste de cada sistema en el servidor (administradores)'],
+['/uhc fate info','Tu estado: vivo, en peligro o muerto, con causa, día y lugar'],
+['/uhc fate list','Estado de todos y desconexiones en peligro (moderación)'],
+['/uhc fate revive / newlife','Devolver al mismo personaje o empezar uno nuevo (administradores)'],
+['/uhc vehicle info','Diagnóstico del vehículo en el que vas o del más cercano'],
+['/uhc vehicle list','Vehículos generados en el mundo y su estado (moderación)'],
+['/uhc threat','Etapa del mundo, puntuación, nivel de amenaza y jefes derrotados'],
+['/uhc config preset &lt;perfil&gt;','Enseña qué cambiaría el perfil; con confirm lo aplica (administradores)'],
+['/uhc config check','Avisa de los ajustes que quitan el desafío (administradores)']]);
+
+cards('g-fate',[
+{n:'Muerte permanente',s:'Cualquier causa',i:'†',c:'#8f1d1d',l:['Al morir pasas a espectador, y sigues siéndolo al reaparecer, al volver a entrar y al cambiar de dimensión','Ni <code>/gamemode</code> te saca de espectador','En multijugador solo te afecta a ti: el mundo sigue'],tip:'Ningún objeto ni mecánica del juego revive a un personaje.'},
+{n:'Tótem de la inmortalidad',s:'Desactivado en Nightmare',i:'T',c:'#c8a02a',l:['No evita tu muerte, no se gasta y no hace ningún efecto','Se activa con <code>fate.totemSaves</code>']},
+{n:'Desconectarse en peligro',s:'Tu cuerpo se queda',i:'C',c:'#4f5a6a',l:['Tu cuerpo se queda 30 s en el mundo, con tu vida y tu armadura, pero sin objetos','Los monstruos que te atacaban siguen con él, y los cercanos acuden','Si lo matan, mueres: al volver caes donde cayó el cuerpo','Si aguanta, vuelves con la vida que le quedaba'],tip:'Si el servidor se cae, nunca mueres por eso: vuelves con la última vida registrada.'},
+{n:'Un personaje nuevo',s:'Solo administración',i:'N',c:'#3f6b33',l:['<code>/uhc fate newlife</code>: empiezas de cero, con el inventario vacío y en el punto de aparición','<code>/uhc fate revive</code>: devuelve al mismo personaje, para corregir errores','Los dos quedan en el historial']}]);
+
+rows('danger',[
+['Recibes daño','Golpes, caídas, fuego, ahogamiento: cualquier daño te pone en peligro 20 s'],
+['Atacas a un hostil','También te pone en peligro 20 s'],
+['Un hostil te persigue','Un monstruo que va a por ti a 24 bloques o menos: desconectarte también deja tu cuerpo'],
+['Hay un jefe cerca','Cualquier jefe a 64 bloques o menos: desconectarte también deja tu cuerpo'],
+['Durante esos 20 s','No puedes cruzar portales y desconectarte deja tu cuerpo vulnerable']]);
+
+rows('vkind',[
+['Plazas','2','4 (2 en cabina y 2 en la caja)'],
+['Velocidad máxima','≈52 km/h','≈42 km/h'],
+['Carrocería','60','140, con algo de blindaje'],
+['Combustible','Gasolina · depósito de 2,5 bidones','Diésel · depósito de 5 bidones'],
+['Autonomía en carretera','≈3000 bloques','≈4000 bloques'],
+['Mejoras','2 huecos · peso 3','5 huecos · peso 7'],
+['Particularidades','Sin radiador: se refrigera con el aire. Un choque fuerte hace mucho daño a sus ocupantes','Protege más en los choques']]);
+
+rows('vctl',[
+['Subir','Clic derecho. Conduce el primero en subir'],
+['Arrancar','Acelerar: intenta arrancar como mucho una vez por segundo'],
+['Freno de mano','Saltar'],
+['Bajar','Agacharse (se apaga el motor)'],
+['Faros','Tecla de esprintar'],
+['Repostar','Agachado, clic derecho con el bidón: devuelve la lata vacía'],
+['Diagnóstico','Clic derecho con las herramientas en la mano'],
+['Reparar','Agachado, con el repuesto en la mano y el motor parado'],
+['Montar una mejora','Agachado, con la mejora en la mano y el motor parado'],
+['Quitar la última mejora','Agachado, con las herramientas en la mano'],
+['Abrir el maletero','Agachado, con la mano vacía'],
+['Desmontar chatarra','Agachado, con las herramientas en la mano']]);
+
+cards('g-found',[
+{n:'Excepcional',s:'≈6 %',i:'★',c:'#3f6b33',l:['Piezas al 80-100 %, combustible al 40-80 % y batería cargada','Arranca']},
+{n:'Parcialmente operativo',s:'≈35 %',i:'½',c:'#8a6d22',l:['Piezas al 40-90 %, a veces una casi rota','Poco combustible y batería a medias']},
+{n:'Dañado',s:'≈34 %',i:'!',c:'#c8632a',l:['Piezas al 10-60 % y dos rotas','Sin combustible, casi sin batería y a menudo pinchado']},
+{n:'Chatarra',s:'25 %',i:'X',c:'#5a4a3a',l:['No arranca ni se repara nunca','Se desmonta una vez y da repuestos según el estado de cada pieza; la carrocería da hierro'],tip:'Un vehículo destrozado en juego suelta la mitad de lo que daría desmontado.'},
+{n:'Dónde buscar',s:'Estructuras',i:'?',c:'#2f5f73',l:['<b>Campamento</b>: aparcado junto a la entrada sur','<b>Búnker</b>: explanada de grava junto a la caseta','<b>Instalación industrial</b>: encerrado en el almacén enrejado; hace falta su llave o romper los barrotes']}]);
+
+rows('parts',[
+['Motor','Consume más y falla al arrancar; a 0 no arranca','Horas en marcha, calor, choques, agua','Piezas de motor (+40)'],
+['Transmisión','Menos velocidad; a 0 no se mueve','Distancia y acelerones','Piezas de motor (+40)'],
+['Depósito','Por debajo de 50 pierde combustible','Golpes','Lingote de hierro (+20)'],
+['Batería','A 0 no arranca','Agua; arrancar gasta carga','Batería de vehículo (nueva y cargada)'],
+['Neumáticos','Pinchado ×0,6 de velocidad; sin ruedas ×0,35','Distancia y terreno','Neumático de repuesto'],
+['Frenos','Frena peor','Tiempo frenando','Kit de mantenimiento (+30)'],
+['Radiador','Se calienta','Choques de frente, sobrecalentarse','Lingote de cobre (+25)'],
+['Suspensión','Los neumáticos se gastan más','Mal terreno, caídas de más de 3 bloques','Kit de mantenimiento (+30)'],
+['Sistema eléctrico','Falla al arrancar y no carga la batería','Agua, choques','Componentes eléctricos (+50)'],
+['Carrocería','Por debajo del 30 %, cada golpe daña otra pieza','Golpes, choques, atropellos','Lingote de hierro (+20)']]);
+
+cards('g-fail',[
+{n:'Pinchazo',s:'Avería',i:'P',c:'#6b6a72',l:['Seguro en cactus y arbustos de bayas','Riesgo en roca, mucho mayor con los neumáticos gastados','También en choques fuertes y caídas de más de 6 bloques']},
+{n:'Sobrecalentamiento',s:'Avería',i:'°',c:'#a8351f',l:['Sube con el esfuerzo, las cuestas y el radiador dañado','Por encima de 90 pierde potencia y se daña; a 100 se cala','No vuelve a arrancar hasta bajar de 70']},
+{n:'Agua en el motor',s:'Avería',i:'~',c:'#3a7a9a',l:['Con el agua por encima del motor se cala','Daña el sistema eléctrico, la batería y el motor'],tip:'Las inundaciones y los tsunamis cortan las rutas.'},
+{n:'Repuestos',s:'Se fabrican piezas, nunca vehículos',i:'R',c:'#5f8a3a',l:['<b>Neumático</b>: 7 bloques de algas secas, bola de slime y hierro','<b>Batería</b>: cobre, redstone, azufre y hierro','<b>Piezas de motor</b>: hierro, pepitas, pistón y cuero','<b>Componentes eléctricos</b>: cable de cobre, redstone, cobre y pepita de oro']}]);
+
+rows('terrain',[
+['Carretera (hormigón, ladrillo, losas, caminos)','100 %','100 %','×1','×0,6'],
+['Tierra, hierba, hojas','85 %','85 %','×1,15','×1'],
+['Roca, grava','75 %','90 %','×1,2','×1,8 y pinchazos'],
+['Arena','60 %','60 %','×1,4','×1'],
+['Barro, arena de almas, arcilla','45 %','45 %','×1,6','×1,2'],
+['Nieve','55 %','50 %','×1,4','×1'],
+['Hielo','90 %','25 %','×0,9','×0,6'],
+['Agua poco profunda','40 %','50 %','×1,8','×1']]);
+
+cards('g-up',[
+{n:'Blindaje',s:'Peso 3 · solo camioneta',i:'Bl',c:'#4f5a6a',l:['−40 % de daño a la carrocería y la mitad a los ocupantes en los choques','Contra: muy pesado']},
+{n:'Neumáticos todoterreno',s:'Peso 0',i:'Tt',c:'#6b5a3a',l:['En campo, barro, arena y roca el terreno frena la mitad, con más agarre y un 60 % menos de pinchazos','Contra: en carretera, −8 % de velocidad y más desgaste']},
+{n:'Neumáticos de nieve',s:'Peso 0',i:'Nv',c:'#3a7a9a',l:['Buen agarre en nieve y hielo','Contra: en carretera, −5 % de velocidad y más desgaste']},
+{n:'Depósito adicional',s:'Peso 2',i:'D',c:'#8a2a22',l:['+60 % de combustible','Contra: en la moto ocupa el sitio del maletero']},
+{n:'Maletero',s:'Peso 1',i:'M',c:'#7a5a36',l:['9 huecos en la moto y 27 en la camioneta','Contra: si el vehículo se destroza, todo cae al suelo']},
+{n:'Faros',s:'Peso 0',i:'F',c:'#e8a02a',l:['Marcan con brillo a los hostiles de delante (24 bloques)','Contra: gastan batería, y de noche los hostiles que los ven a 40 bloques vienen a mirar']},
+{n:'Suspensión reforzada',s:'Peso 1',i:'S',c:'#5a6a3a',l:['La suspensión se gasta la mitad y aguanta caídas de 5 bloques','Contra: −4 % de velocidad en carretera']},
+{n:'Protector del motor',s:'Peso 1',i:'Pr',c:'#6b6a72',l:['El motor y el radiador sufren un 60 % menos en los choques','Contra: el motor se calienta 8 °C más']},
+{n:'Refrigeración',s:'Peso 1',i:'Rf',c:'#2f5f73',l:['El motor se calienta 18 °C menos','Contra: gasta batería; sin ella no enfría']},
+{n:'Batería avanzada',s:'Peso 1',i:'Ba',c:'#3f6b33',l:['Arrancar gasta la mitad, carga el doble de rápido y los aparatos gastan la mitad','Contra: el agua la estropea el doble de rápido']},
+{n:'Radio',s:'Peso 0',i:'Ra',c:'#8a6d22',l:['Con el motor en marcha, avisa de cada desastre con la distancia y la dirección','Contra: gasta un poco de batería']},
+{n:'Detector',s:'Peso 1 · solo camioneta',i:'De',c:'#4a3a5a',l:['Con el motor en marcha, muestra los hostiles a 32 bloques y la dirección del más cercano','Contra: gasta batería']}]);
+
+cards('g-noise',[
+{n:'El ruido del motor',s:'De 6 a 56 bloques',i:'))',c:'#8f1d1d',l:['La moto suena más que la camioneta; un motor gastado, hasta un 40 % más','Más rápido y acelerando, más lejos','La tormenta y la lluvia lo tapan; la noche de silencio y el territorio hostil lo amplifican','Arrancar, petardear, chocar, pinchar y reparar también suenan']},
+{n:'Quién acude',s:'Cada monstruo a su manera',i:'?',c:'#5a3a2a',l:['<b>No muertos</b>: van a mirar y, si están cerca, te persiguen','<b>Saqueadores</b>: se adelantan a tu ruta para emboscarte','<b>Esqueletos y creepers</b>: solo cuando estás parado','Quien ya tiene una presa no hace caso al motor']},
+{n:'Sabotaje',s:'Vehículo parado',i:'S',c:'#6b4a2a',l:['Los saqueadores rajan neumáticos, las arañas muerden cables y el radiador, y los zombis golpean la carrocería','Con el motor apagado hacen el doble de daño','Reparar hace ruido: los que acechan aprovechan'],tip:'No dejes el vehículo solo de noche ni repares con monstruos cerca.'},
+{n:'Desastres',s:'Nunca bajan la carrocería del 25 %',i:'D',c:'#a8351f',l:['<b>Terremoto</b>: sacudidas que dañan la suspensión y los neumáticos','<b>Incendio</b>: daña y calienta lo que está aparcado cerca','<b>Ventisca</b>: más lento y vacía la batería','<b>Tornado</b>: daña a los expuestos']},
+{n:'El mundo lo recuerda',s:'World Director',i:'W',c:'#2f5f73',l:['Cada minuto de motor sube un poco la tensión y la peligrosidad de la región: las rutas muy usadas atraen','Un vehículo destrozado suma 6 de tensión']}]);
+
+$('eras').innerHTML=[['1 · Supervivencia inicial','Desde 0 puntos','Amenaza hasta el nivel 1','#3f6b33'],['2 · Supervivencia avanzada','Desde 20 puntos','Hasta el nivel 2','#8a6d22'],['3 · Territorios hostiles','Desde 40 puntos','Abre el nivel 4','#c8632a'],['4 · Extinción','Desde 65 puntos','Abre el nivel 5','#8f1d1d']]
+.map(([t,a,b,c])=>`<div class="step" style="border-left:6px solid ${c}"><b>${t}</b><span>${a}</span><span>${b}</span></div>`).join('');
+
+meter('score',[['Días sobrevividos',20,'20'],['Tecnología',15,'15'],['Regiones exploradas',15,'15'],['Jefes derrotados',15,'15'],['Instalaciones descubiertas',10,'10'],['Combates',10,'10'],['Desastres pasados',10,'10'],['Facciones enemigas',10,'10'],['Ruido de motores',5,'5']],20,'var(--blood)');
+
+cards('g-ext',[
+{n:'Alijo de la extinción',s:'Desde el nivel de amenaza 4',i:'A',c:'#4a3a5a',l:['Lo guardan los búnkeres, laboratorios y fábricas que se generan a partir de ese nivel, vigilados por un zombi especial','2-3 mejoras de vehículo y 3-5 suministros: piezas, herramientas, combustible, botiquín avanzado, antitoxina, llave militar'],tip:'Las instalaciones ya generadas no cambian: hay que explorar zonas nuevas.'},
+{n:'Jefes en sus guaridas',s:'Desde el nivel de amenaza 4',i:'J',c:'#8f1d1d',l:['El Coloso puede esperar dentro de las instalaciones industriales','El Experimento puede estar en la celda de los laboratorios']}]);
+
+rows('profiles',[
+['Fácil','×0,6','No; el tótem salva','Regeneración natural, vehículos abundantes y sin averías, monstruos que olvidan pronto, progresión rápida'],
+['Normal','×1','No; el tótem salva','Sin regeneración natural, vehículos algo más comunes, cuerpo de 15 s al desconectarse, el Coloso derriba muros'],
+['Difícil','×1,15','Sí; el tótem salva','Vehículos escasos, monstruos tenaces, el Coloso derriba muros y el Abisal excava'],
+['Nightmare','×1,25','Sí; sin tótem','Lo de una configuración nueva: vehículos escasos, monstruos que recuerdan 20 s, menos experiencia y jefes que excavan y derriban']]);
+
+const q=$('q'),none=$('none');
+q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();let any=false;
+ for(const s of document.querySelectorAll('section.cat')){
+  const items=[...s.querySelectorAll('.card, tbody tr, .meter, .step')];
+  let hit=false;
+  for(const a of items){const h=!v||a.textContent.toLowerCase().includes(v);a.style.display=h?'':'none';hit=hit||h}
+  const head=!v||s.querySelector('h2').textContent.toLowerCase().includes(v);
+  if(head&&v)for(const a of items)a.style.display='';
+  s.style.display=!v||hit||head?'':'none';any=any||hit||head}
+ none.style.display=any||!v?'none':'block'});
+}
+</script>
+</body>
+</html>
