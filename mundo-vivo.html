@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guía del mundo vivo</title>
-<meta name="description" content="Guía de jugador de Ultra Hardcore 0.8.0: muerte permanente, vehículos, jefes, facciones, estructuras, estaciones, electricidad, lunas de sangre y pantano tóxico.">
+<meta name="description" content="Guía de jugador de Ultra Hardcore 0.8.3: muerte permanente, vehículos, jefes, facciones, estructuras, estaciones, electricidad, lunas de sangre y pantano tóxico.">
 <meta name="claude:search" content="Guía de jugador de las Expansiones II «Mundo vivo» y III «Extinción» del mod Ultra Hardcore para Minecraft: muerte permanente, vehículos con piezas, combustible y mejoras, eras de la extinción, jefes (Coloso, Matriarca, Abisal y Experimento), perfiles de dificultad, mochilas y peso, cocina y conservas, acampada, lesiones, defensas y electricidad, zombis especiales, criaturas y jefes, facciones y supervivientes, estructuras, estaciones, especializaciones y el World Director. Fichas oscuras con buscador, al estilo de una guía de juego.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
@@ -280,7 +280,7 @@ footer{color:var(--soft);font-size:14px}
 <p style="font-size:14px;color:var(--soft);margin-top:14px">Todo se activa, desactiva y ajusta en <code>config/ultrahardcore/server.json</code>: cada sistema tiene su sección.</p>
 </div></section>
 
-<footer class="band"><div class="wrap">Ultra Hardcore 0.8.0 · Expansión II «Mundo vivo» y Expansión III «Extinción». Lo que no se ha podido probar aún dentro del juego (conducción, combates con los jefes, animaciones, colores de las estaciones) puede necesitar ajustes.</div></footer>
+<footer class="band"><div class="wrap">Ultra Hardcore 0.8.3 · Expansión II «Mundo vivo» y Expansión III «Extinción». Lo que no se ha podido probar aún dentro del juego (conducción, combates con los jefes, animaciones, colores de las estaciones) puede necesitar ajustes.</div></footer>
 
 <script>
 {
@@ -558,12 +558,12 @@ rows('parts',[
 ['Neumáticos','Pinchado ×0,6 de velocidad; sin ruedas ×0,35','Distancia y terreno','Neumático de repuesto'],
 ['Frenos','Frena peor','Tiempo frenando','Kit de mantenimiento (+30)'],
 ['Radiador','Se calienta','Choques de frente, sobrecalentarse','Lingote de cobre (+25)'],
-['Suspensión','Los neumáticos se gastan más','Mal terreno, caídas de más de 3 bloques','Kit de mantenimiento (+30)'],
+['Suspensión','Los neumáticos se gastan más','Mal terreno, caídas de más de 5 bloques','Kit de mantenimiento (+30)'],
 ['Sistema eléctrico','Falla al arrancar y no carga la batería','Agua, choques','Componentes eléctricos (+50)'],
 ['Carrocería','Por debajo del 30 %, cada golpe daña otra pieza','Golpes, choques, atropellos','Lingote de hierro (+20)']]);
 
 cards('g-fail',[
-{n:'Pinchazo',s:'Avería',i:'P',c:'#6b6a72',l:['Seguro en cactus y arbustos de bayas','Riesgo en roca, mucho mayor con los neumáticos gastados','También en choques fuertes y caídas de más de 6 bloques']},
+{n:'Pinchazo',s:'Avería',i:'P',c:'#6b6a72',l:['Seguro en cactus y arbustos de bayas','Riesgo en roca, mucho mayor con los neumáticos gastados','También en choques fuertes y caídas de más de 12 bloques']},
 {n:'Sobrecalentamiento',s:'Avería',i:'°',c:'#a8351f',l:['Sube con el esfuerzo, las cuestas y el radiador dañado','Por encima de 90 pierde potencia y se daña; a 100 se cala','No vuelve a arrancar hasta bajar de 70']},
 {n:'Agua en el motor',s:'Avería',i:'~',c:'#3a7a9a',l:['Con el agua por encima del motor se cala','Daña el sistema eléctrico, la batería y el motor'],tip:'Las inundaciones y los tsunamis cortan las rutas.'},
 {n:'Repuestos',s:'Se fabrican piezas, nunca vehículos',i:'R',c:'#5f8a3a',l:['<b>Neumático</b>: 7 bloques de algas secas, bola de slime y hierro','<b>Batería</b>: cobre, redstone, azufre y hierro','<b>Piezas de motor</b>: hierro, pepitas, pistón y cuero','<b>Componentes eléctricos</b>: cable de cobre, redstone, cobre y pepita de oro']}]);
@@ -585,7 +585,7 @@ cards('g-up',[
 {n:'Depósito adicional',s:'Peso 2',i:'D',c:'#8a2a22',l:['+60 % de combustible','Contra: en la moto ocupa el sitio del maletero']},
 {n:'Maletero',s:'Peso 1',i:'M',c:'#7a5a36',l:['9 huecos en la moto y 27 en la camioneta','Contra: si el vehículo se destroza, todo cae al suelo']},
 {n:'Faros',s:'Peso 0',i:'F',c:'#e8a02a',l:['Marcan con brillo a los hostiles de delante (24 bloques)','Contra: gastan batería, y de noche los hostiles que los ven a 40 bloques vienen a mirar']},
-{n:'Suspensión reforzada',s:'Peso 1',i:'S',c:'#5a6a3a',l:['La suspensión se gasta la mitad y aguanta caídas de 5 bloques','Contra: −4 % de velocidad en carretera']},
+{n:'Suspensión reforzada',s:'Peso 1',i:'S',c:'#5a6a3a',l:['La suspensión se gasta la mitad y aguanta caídas de 8 bloques','Contra: −4 % de velocidad en carretera']},
 {n:'Protector del motor',s:'Peso 1',i:'Pr',c:'#6b6a72',l:['El motor y el radiador sufren un 60 % menos en los choques','Contra: el motor se calienta 8 °C más']},
 {n:'Refrigeración',s:'Peso 1',i:'Rf',c:'#2f5f73',l:['El motor se calienta 18 °C menos','Contra: gasta batería; sin ella no enfría']},
 {n:'Batería avanzada',s:'Peso 1',i:'Ba',c:'#3f6b33',l:['Arrancar gasta la mitad, carga el doble de rápido y los aparatos gastan la mitad','Contra: el agua la estropea el doble de rápido']},
