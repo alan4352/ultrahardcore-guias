@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guía del mundo vivo</title>
-<meta name="description" content="Guía de jugador de Ultra Hardcore 0.2.1: muerte permanente, vehículos, jefes, facciones, estructuras, estaciones y electricidad.">
+<meta name="description" content="Guía de jugador de Ultra Hardcore 0.3.1: muerte permanente, vehículos, jefes, facciones, estructuras, estaciones y electricidad.">
 <meta name="claude:search" content="Guía de jugador de las Expansiones II «Mundo vivo» y III «Extinción» del mod Ultra Hardcore para Minecraft: muerte permanente, vehículos con piezas, combustible y mejoras, eras de la extinción, jefes (Coloso, Matriarca, Abisal y Experimento), perfiles de dificultad, mochilas y peso, cocina y conservas, acampada, lesiones, defensas y electricidad, zombis especiales, criaturas y jefes, facciones y supervivientes, estructuras, estaciones, especializaciones y el World Director. Fichas oscuras con buscador, al estilo de una guía de juego.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
@@ -277,7 +277,7 @@ footer{color:var(--soft);font-size:14px}
 <p style="font-size:14px;color:var(--soft);margin-top:14px">Todo se activa, desactiva y ajusta en <code>config/ultrahardcore/server.json</code>: cada sistema tiene su sección.</p>
 </div></section>
 
-<footer class="band"><div class="wrap">Ultra Hardcore 0.2.1 · Expansión II «Mundo vivo» y Expansión III «Extinción». Lo que no se ha podido probar aún dentro del juego (conducción, combates con los jefes, animaciones, colores de las estaciones) puede necesitar ajustes.</div></footer>
+<footer class="band"><div class="wrap">Ultra Hardcore 0.3.1 · Expansión II «Mundo vivo» y Expansión III «Extinción». Lo que no se ha podido probar aún dentro del juego (conducción, combates con los jefes, animaciones, colores de las estaciones) puede necesitar ajustes.</div></footer>
 
 <script>
 {
@@ -487,8 +487,9 @@ rows('cmds',[
 ['/uhc config check','Avisa de los ajustes que quitan el desafío (administradores)']]);
 
 cards('g-fate',[
-{n:'Muerte permanente',s:'Cualquier causa',i:'†',c:'#8f1d1d',l:['Al morir pasas a espectador, y sigues siéndolo al reaparecer, al volver a entrar y al cambiar de dimensión','Ni <code>/gamemode</code> te saca de espectador','En multijugador solo te afecta a ti: el mundo sigue'],tip:'Ningún objeto ni mecánica del juego revive a un personaje.'},
-{n:'Tótem de la inmortalidad',s:'Desactivado en Nightmare',i:'T',c:'#c8a02a',l:['No evita tu muerte, no se gasta y no hace ningún efecto','Se activa con <code>fate.totemSaves</code>']},
+{n:'Muerte permanente',s:'Cualquier causa',i:'†',c:'#8f1d1d',l:['Al morir pasas a espectador, y sigues siéndolo al reaparecer, al volver a entrar y al cambiar de dimensión','Ni <code>/gamemode</code> te saca de espectador','En multijugador solo te afecta a ti: el mundo sigue'],tip:'Solo un tótem en la mano puede evitarlo, y no siempre.'},
+{n:'Tótem de la inmortalidad',s:'Cada uso lo hace menos fiable',i:'T',c:'#c8a02a',l:['El primero que usas nunca falla','Después falla más cada vez: 25 % el segundo, 50 % el tercero, 75 % el cuarto y 90 % desde el quinto','Si falla, se rompe y mueres. Solo se intenta uno por muerte','Mientras lo empuñas: debilidad y hambre constante. Guardado no pesa, pero no salva','Quedas con 3 corazones de vida máxima','Cada noche dormida entera devuelve medio corazón, hasta 5','El resto, con manzanas de netherita, hasta los 10'],tip:'Duerme primero hasta los 5 corazones y guarda las manzanas para después. Se desactiva con <code>fate.secondChance</code>.'},
+{n:'Manzana de netherita',s:'Recupera vida máxima',i:'M',c:'#5a4a52',l:['8 bloques de oro alrededor de 1 lingote de netherita','+1 corazón de vida máxima','Si no te falta vida máxima, no se gasta']},
 {n:'Desconectarse en peligro',s:'Tu cuerpo se queda',i:'C',c:'#4f5a6a',l:['Tu cuerpo se queda 30 s en el mundo, con tu vida y tu armadura, pero sin objetos','Los monstruos que te atacaban siguen con él, y los cercanos acuden','Si lo matan, mueres: al volver caes donde cayó el cuerpo','Si aguanta, vuelves con la vida que le quedaba'],tip:'Si el servidor se cae, nunca mueres por eso: vuelves con la última vida registrada.'},
 {n:'Un personaje nuevo',s:'Solo administración',i:'N',c:'#3f6b33',l:['<code>/uhc fate newlife</code>: empiezas de cero, con el inventario vacío y en el punto de aparición','<code>/uhc fate revive</code>: devuelve al mismo personaje, para corregir errores','Los dos quedan en el historial']}]);
 
