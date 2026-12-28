@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guía del mundo vivo</title>
-<meta name="description" content="Guía de jugador de Ultra Hardcore 0.3.1: muerte permanente, vehículos, jefes, facciones, estructuras, estaciones y electricidad.">
+<meta name="description" content="Guía de jugador de Ultra Hardcore 0.8.0: muerte permanente, vehículos, jefes, facciones, estructuras, estaciones, electricidad, lunas de sangre y pantano tóxico.">
 <meta name="claude:search" content="Guía de jugador de las Expansiones II «Mundo vivo» y III «Extinción» del mod Ultra Hardcore para Minecraft: muerte permanente, vehículos con piezas, combustible y mejoras, eras de la extinción, jefes (Coloso, Matriarca, Abisal y Experimento), perfiles de dificultad, mochilas y peso, cocina y conservas, acampada, lesiones, defensas y electricidad, zombis especiales, criaturas y jefes, facciones y supervivientes, estructuras, estaciones, especializaciones y el World Director. Fichas oscuras con buscador, al estilo de una guía de juego.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
@@ -242,6 +242,9 @@ footer{color:var(--soft);font-size:14px}
 <div class="grid" id="g-sea"></div>
 <h3 style="margin-top:34px">Los animales también lo notan</h3>
 <div class="grid" id="g-eco"></div>
+<h3 style="margin-top:34px">El pantano tóxico</h3>
+<p>Un bioma nuevo que solo aparece en terreno sin explorar. Entra con máscara, filtros de repuesto y agua propia.</p>
+<div class="grid" id="g-tox"></div>
 </div></section>
 
 <section class="band cat" id="especializaciones"><div class="wrap">
@@ -277,7 +280,7 @@ footer{color:var(--soft);font-size:14px}
 <p style="font-size:14px;color:var(--soft);margin-top:14px">Todo se activa, desactiva y ajusta en <code>config/ultrahardcore/server.json</code>: cada sistema tiene su sección.</p>
 </div></section>
 
-<footer class="band"><div class="wrap">Ultra Hardcore 0.3.1 · Expansión II «Mundo vivo» y Expansión III «Extinción». Lo que no se ha podido probar aún dentro del juego (conducción, combates con los jefes, animaciones, colores de las estaciones) puede necesitar ajustes.</div></footer>
+<footer class="band"><div class="wrap">Ultra Hardcore 0.8.0 · Expansión II «Mundo vivo» y Expansión III «Extinción». Lo que no se ha podido probar aún dentro del juego (conducción, combates con los jefes, animaciones, colores de las estaciones) puede necesitar ajustes.</div></footer>
 
 <script>
 {
@@ -318,7 +321,7 @@ cards('g-camp',[
 {n:'Tienda de campaña',s:'Cama y refugio',i:'T',c:'#6b7a2a',l:['Fija la reaparición','Protege mucho del frío (×0,25) y de la humedad']},
 {n:'Hornillo de campaña',s:'Calor portátil',i:'H',c:'#c8632a',l:['Calienta como una fuente de calor','Gasta cualquier combustible de horno','Clic con la mano vacía: encender o apagar; agachado: combustible que queda']},
 {n:'Bidón de combustible',s:'Gasolina',i:'B',c:'#8a2a22',l:['Arde 3200 ticks, el doble que el carbón','Mueve los generadores de gasolina']},
-{n:'Preparar una expedición',s:'Lista de equipo',i:'!',c:'#5f8a3a',l:['Comida que no caduca, medicina, hornillo y combustible, saco o tienda','Kit de mantenimiento para herramientas y máquinas','Nieve: forros de lana y comida caliente. Desierto y jungla: forros ligeros y agua purificada','Minas: kit médico avanzado y férulas'],tip:'Una inundación o un tsunami apaga el hornillo y arrastra sacos y tiendas: acampa en alto.'}]);
+{n:'Preparar una expedición',s:'Lista de equipo',i:'!',c:'#5f8a3a',l:['Comida que no caduca, medicina, hornillo y combustible, saco o tienda','Kit de mantenimiento para herramientas y máquinas','Nieve: forros de lana y comida caliente. Desierto y jungla: forros ligeros y agua purificada','Nether: la armadura de netherita quita 1,5 °C por pieza; con forros ligeros, aún más','Minas: kit médico avanzado y férulas'],tip:'Una inundación o un tsunami apaga el hornillo y arrastra sacos y tiendas: acampa en alto.'}]);
 
 rows('inj',[
 ['Quemadura I-III','Fuego, lava, explosiones','III: debilidad. II-III sin cubrir: riesgo de infección','Crema para quemaduras: la cubre y sana el doble de rápido'],
@@ -331,7 +334,7 @@ cards('g-med',[
 {n:'Camilla',s:'Bloque',i:'C',c:'#8a5a4a',l:['Tumbado en ella curas un 50 % más rápido']},
 {n:'Kit quirúrgico',s:'Junto a una estación médica',i:'Q',c:'#6b6a72',l:['Reduce las fracturas a la mitad','Cierra heridas y corta hemorragias']},
 {n:'Kit médico avanzado',s:'Para expediciones',i:'K',c:'#9a3a5a',l:['Entablilla el brazo y alivia las contusiones']},
-{n:'Antitoxina',s:'Glándula ácida de la Matriarca',i:'A',c:'#5a8a2a',l:['Cura el veneno y la fiebre']},
+{n:'Antitoxina',s:'Glándula ácida de la Matriarca',i:'A',c:'#5a8a2a',l:['Cura el veneno y la fiebre, y quita 60 de intoxicación']},
 {n:'Café de campaña',s:'Contra la fatiga, un rato',i:'☕',c:'#5e3b22',l:['Agua purificada + 2 granos de cacao + azúcar; también en la farmacia del hospital','Con 50 o más de fatiga: 5 min sin notar sus efectos, pero la fatiga no baja','Después, bajón: +10 de fatiga y un nivel más de somnolencia durante 3 min','No se encadena, da insomnio y cuesta más dormirse']}]);
 
 cards('g-def',[
@@ -378,6 +381,9 @@ cards('g-z',[
 {n:'Zombi comandante',s:'Zombi especial',i:'Co',c:'#8f1d1d',l:['Da fuerza y velocidad a los zombis de 16 bloques y les pasa su objetivo'],tip:'Si cae, la tropa se dispersa debilitada.'}]);
 
 cards('g-cr',[
+{n:'Cadáveres y carroñeros',s:'Donde haya caza',i:'†',c:'#6b4a2f',l:['Las presas cazadas dejan un cadáver','Lobos, manadas, infectados, merodeadores y zombis van a comérselo y se pelean por él'],tip:'Un cadáver mantiene ocupados a los carroñeros. No te quedes al lado.'},
+{n:'Territorios',s:'Lobos, manadas e infectados',i:'T',c:'#4a5a2f',l:['Un aviso en pantalla te dice que has entrado','Atacan a los grupos rivales que se acercan','Se mudan si caen muchos, si falta comida o si la zona se quema o se inunda']},
+{n:'Acechan tu base',s:'Casi todos los hostiles',i:'!',c:'#6b1f1f',l:['Recuerdan dónde te encontraron y vuelven','Evitan las puertas con trampas y regresan por donde ya entraron','Si no pueden pasar, esperan escondidos junto a la salida'],tip:'Refuerza los huecos que rompieron y mira antes de abrir.'},
 {n:'Excavador',s:'Subterráneo',i:'Ex',c:'#5a4a3a',l:['Caza por vibraciones'],tip:'Agachado y quieto, no te sigue.'},
 {n:'Sombrío',s:'Subterráneo',i:'So',c:'#2a2d33',l:['Huye de la luz (9 o más) y se quema con luz fuerte']},
 {n:'Emboscador',s:'Subterráneo',i:'Em',c:'#4a3a5a',l:['Espera quieto y salta a 4 bloques; ralentiza']},
@@ -385,7 +391,8 @@ cards('g-cr',[
 {n:'Merodeador nocturno',s:'Superficie',i:'Me',c:'#3a2d4a',l:['Solo de noche; arde de día']},
 {n:'Perro infectado',s:'Superficie',i:'Pi',c:'#6b5a3a',l:['Contagia fiebre y convierte animales al matarlos','Va hacia las zonas con animales']},
 {n:'Cazador en manada',s:'Superficie',i:'Cm',c:'#5a3a2a',l:['Comparte objetivo con su manada'],tip:'Solo, huye: sepáralos.'},
-{n:'Sabueso de escarcha',s:'Llega con las ventiscas',i:'Se',c:'#3a7a9a',l:['Congela; se va cuando acaba la ventisca']}]);
+{n:'Sabueso de escarcha',s:'Llega con las ventiscas',i:'Se',c:'#3a7a9a',l:['Congela; se va cuando acaba la ventisca']},
+{n:'Vampiro',s:'Solo en lunas de sangre',i:'V',c:'#8f1d1d',l:['Su mordisco quita 1 corazón sin contar la armadura','Con cada mordisco cura un 10 % a los enemigos a 20 bloques','El fuego le hace el doble de daño; arde de día'],tip:'Mátalo el primero. Da experiencia de Vampirismo: más vida máxima o robo de vida.'}]);
 
 cards('g-boss',[
 {n:'Matriarca de la colmena',s:'Jefe · bajo tierra, en la colmena',i:'MC',c:'#4a3a5a',l:['Guarda su colmena; también se despierta usando el cebo sin cielo y bajo el nivel del mar','Cada nido vivo le quita un 15 % del daño (hasta un 45 %) y la cura; en la fase 3 ya no','Romper un nido o acercarte a menos de 10 la atrae, y suelta crías','Las criaturas cercanas atacan a su objetivo; no se aleja más de 16 bloques','Fase 2 (60 %): pare crías. Fase 3 (25 %): frenesí y aura venenosa','Recompensa: quitina y glándula ácida'],tip:'Rompe los nidos primero. Fuego ×2 y por la espalda ×1,5.'},
@@ -426,6 +433,14 @@ cards('g-sea',[
 {n:'Otoño',s:'Unos −4 °C',i:'Ot',c:'#c8632a',l:['Hojas y hierba amarillean poco a poco','Los animales empiezan a migrar','La caza rinde más: 35 % de carne extra en animales salvajes']},
 {n:'Invierno',s:'Unos −14 °C',i:'In',c:'#3a7a9a',l:['Nieva y se hiela el agua en llanuras y bosques','A la intemperie, cultivos y bayas casi no crecen; bajo techo sí (invernadero)','Ventiscas tres veces más probables; menos invasiones']}]);
 
+cards('g-tox',[
+{n:'Intoxicación',s:'De 0 a 100',i:'I',c:'#6b7a1e',l:['<b>I</b> desde 25: más hambre','<b>II</b> desde 50: debilidad','<b>III</b> desde 80: pierdes vida','Baja sola fuera de allí, al dormir o con antitoxina'],tip:'Sin protección te quedan unos tres minutos hasta el nivel III.'},
+{n:'Máscara de gas',s:'Filtro de 10 minutos',i:'M',c:'#3e463c',l:['Para el aire tóxico, los gases del volcán y el humo','Cambia sola el filtro si llevas repuestos','<b>Filtro (2)</b>: 2 papeles, hilo, 3 carbones, 3 pepitas de hierro','<b>Máscara</b>: 5 cueros, 2 paneles de cristal, hierro, filtro']},
+{n:'Lluvia, agua y lodo',s:'Lo que la máscara no para',i:'Ll',c:'#5e6a2a',l:['La <b>lluvia ácida</b> intoxica y gasta la armadura','El <b>agua</b> intoxica: hiérvela','El <b>lodo</b> intoxica al pisarlo y mata cultivos a 2 bloques']},
+{n:'Bestia mutada',s:'30 de vida',i:'B',c:'#6a5a4a',l:['Su mordisco envenena e intoxica','Débil al fuego','Los animales salvajes de la zona pueden mutar; los tuyos, no']},
+{n:'Estación de descontaminación',s:'Un carbón activado por día',i:'E',c:'#3a7f8c',l:['Protege 8 bloques: aire, agua y cultivos','Convierte en tierra el lodo cercano','Te limpia en segundos','<b>Receta</b>: 3 hierros, cristal, 2 filtros, cubo, 2 cobres']},
+{n:'Se propaga',s:'Con los desastres',i:'P',c:'#7a3f6b',l:['Inundación, tsunami, tornado o terremoto junto al pantano','Contamina 40 bloques desde su borde durante 6 días','Una estación encendida allí la elimina','Nunca llega cerca de una base']}]);
+
 cards('g-eco',[
 {n:'Migración',s:'Otoño e invierno',i:'Mi',c:'#6b7a2a',l:['Los animales salvajes se van hacia la zona más cálida a unos 64 bloques','El ganado se queda: con nombre, correa, dueño o en un cercado']},
 {n:'Refugio',s:'Mal tiempo',i:'Re',c:'#4f5a6a',l:['Con tormenta, nevada o desastre, buscan sitio a cubierto']},
@@ -445,6 +460,7 @@ cards('g-world',[
 {n:'Lugares que recuerda',s:'/uhc places',i:'L',c:'#8a6d22',l:['<b>Refugios</b>: donde duermes','<b>Comunidades</b>: al ver supervivientes con casa','<b>Instalaciones</b>: búnker, laboratorio, fábrica','<b>Ruinas</b>: hospital, minas, barcos hundidos, ciudades antiguas…','<b>Zonas de actividad</b>: donde se pelea mucho']},
 {n:'Regiones',s:'/uhc region',i:'R',c:'#2f5f73',l:['El mundo se divide en regiones de 512 × 512 bloques','Cada una lleva peligro, historial, combates, muertes y recursos restantes','También qué facción la controla, la estación y si se recupera de un desastre']},
 {n:'Los monstruos aprenden',s:'Adaptación',i:'A',c:'#8f1d1d',l:['Se dispersan ante dinamita encendida o un creeper a punto de estallar','Evitan los sitios donde han caído 4 o más de los suyos en 5 minutos','De noche se acercan a las bases muy iluminadas, por la puerta que más usas','Sin objetivo, van a mirar donde ha habido combates o asaltos','De noche rondan los rebaños y las granjas'],tip:'Varía la puerta que usas y no ilumines tu base como un faro.'},
+{n:'Aprenden tus tácticas',s:'Arco, escudo y trampas',i:'T',c:'#6b2f4a',l:['<b>Arco</b>: zigzaguean si les apuntas y luego avanzan a cubierto','<b>Escudo</b>: te rodean, y los más fuertes te lo apartan','<b>Trampas</b>: aprenden a saltar cepos y púas','Lo olvidan con los días; <b>/uhc region</b> enseña cuánto saben de ti'],tip:'Cambia de táctica y mata de un solo disparo: los muertos no enseñan nada.'},
 {n:'Consecuencias',s:'Lo que pasa, se queda',i:'C',c:'#5a4a3a',l:['<b>Base dañada</b>: 12 o más bloques rotos por enemigos en un día','<b>Abandonado</b>: refugio o comunidad sin visitar en 10 días','Una comunidad sin habitantes queda abandonada al momento','<b>Territorio ocupado</b>: donde desaparece una comunidad llegan los saqueadores','Los bosques quemados tardan días en volver']}]);
 
 rows('links',[
@@ -490,6 +506,10 @@ cards('g-fate',[
 {n:'Muerte permanente',s:'Cualquier causa',i:'†',c:'#8f1d1d',l:['Al morir pasas a espectador, y sigues siéndolo al reaparecer, al volver a entrar y al cambiar de dimensión','Ni <code>/gamemode</code> te saca de espectador','En multijugador solo te afecta a ti: el mundo sigue'],tip:'Solo un tótem en la mano puede evitarlo, y no siempre.'},
 {n:'Tótem de la inmortalidad',s:'Cada uso lo hace menos fiable',i:'T',c:'#c8a02a',l:['El primero que usas nunca falla','Después falla más cada vez: 25 % el segundo, 50 % el tercero, 75 % el cuarto y 90 % desde el quinto','Si falla, se rompe y mueres. Solo se intenta uno por muerte','Mientras lo empuñas: debilidad y hambre constante. Guardado no pesa, pero no salva','Quedas con 3 corazones de vida máxima','Cada noche dormida entera devuelve medio corazón, hasta 5','El resto, con manzanas de netherita, hasta los 10'],tip:'Duerme primero hasta los 5 corazones y guarda las manzanas para después. Se desactiva con <code>fate.secondChance</code>.'},
 {n:'Manzana de netherita',s:'Recupera vida máxima',i:'M',c:'#5a4a52',l:['8 bloques de oro alrededor de 1 lingote de netherita','+1 corazón de vida máxima','Si no te falta vida máxima, no se gasta']},
+{n:'Cordura',s:'La barra MENTE',i:'M',c:'#4f8a86',l:['Baja a oscuras, sin dormir y si pasas mucho tiempo solo','Al bajar: sonidos y pasos falsos; luego sombras que se van al acercarte; al final, respiraciones en la nuca','Todo ocurre solo en tu pantalla'],tip:'Descansa quieto en un sitio con techo, luz y sin monstruos cerca. Una mascota también hace compañía.'},
+{n:'Legado',s:'Habilidad única',i:'Le',c:'#c8a02a',l:['Conservas todas las habilidades al morir','Pide nivel 5 en Resistencia, Supervivencia, Combate, Medicina y Exploración','No gasta puntos']},
+{n:'Luna de sangre',s:'Cada 10-16 noches',i:'L',c:'#a01020',l:['Se avisa en el chat desde 5 noches antes','No se puede dormir','Mata 15 monstruos o pierdes 1 corazón de vida máxima al amanecer','Salen vampiros'],tip:'Si vas a estar ausente, desconéctate antes de que empiece: hacerlo después no te libra.'},
+{n:'El Pacto',s:'Solo sin muerte permanente',i:'P',c:'#5a3a7a',l:['Con nivel 100, agachado y con la mano vacía, usa una mesa de encantamientos dos veces','Pierdes todos los niveles y conservas el inventario al morir','Nunca vuelves a pasar del nivel 29'],tip:'No se puede deshacer: haz antes tus encantamientos de nivel 30.'},
 {n:'Desconectarse en peligro',s:'Tu cuerpo se queda',i:'C',c:'#4f5a6a',l:['Tu cuerpo se queda 30 s en el mundo, con tu vida y tu armadura, pero sin objetos','Los monstruos que te atacaban siguen con él, y los cercanos acuden','Si lo matan, mueres: al volver caes donde cayó el cuerpo','Si aguanta, vuelves con la vida que le quedaba'],tip:'Si el servidor se cae, nunca mueres por eso: vuelves con la última vida registrada.'},
 {n:'Un personaje nuevo',s:'Solo administración',i:'N',c:'#3f6b33',l:['<code>/uhc fate newlife</code>: empiezas de cero, con el inventario vacío y en el punto de aparición','<code>/uhc fate revive</code>: devuelve al mismo personaje, para corregir errores','Los dos quedan en el historial']}]);
 
