@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guía del mundo vivo</title>
-<meta name="description" content="Guía de jugador de Ultra Hardcore 0.8.7: muerte permanente, vehículos, jefes, facciones, estructuras, estaciones, electricidad, lunas de sangre y pantano tóxico.">
+<meta name="description" content="Guía de jugador de Ultra Hardcore 0.9.0: muerte permanente, vehículos, jefes, el dragón que aprende, facciones, estructuras, estaciones, electricidad, lunas de sangre y pantano tóxico.">
 <meta name="claude:search" content="Guía de jugador de las Expansiones II «Mundo vivo» y III «Extinción» del mod Ultra Hardcore para Minecraft: muerte permanente, vehículos con piezas, combustible y mejoras, eras de la extinción, jefes (Coloso, Matriarca, Abisal y Experimento), perfiles de dificultad, mochilas y peso, cocina y conservas, acampada, lesiones, defensas y electricidad, zombis especiales, criaturas y jefes, facciones y supervivientes, estructuras, estaciones, especializaciones y el World Director. Fichas oscuras con buscador, al estilo de una guía de juego.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
@@ -207,6 +207,46 @@ footer{color:var(--soft);font-size:14px}
 <h3 style="margin-top:34px">Jefes</h3>
 <p>Los cuatro anuncian sus ataques peligrosos con una preparación visible. Tras un ataque fuerte, o cuando les rompes una defensa, quedan aturdidos: no se mueven ni atacan, y reciben ×1,5 de daño. Al cambiar de fase se quedan quietos 1,5 s rugiendo.</p>
 <div class="grid" id="g-boss"></div>
+<h3 style="margin-top:34px" id="dragon">El dragón que aprende (0.9.0)</h3>
+<p>El Ender Dragon del End sigue siendo el de Minecraft (vuela, se posa y muere igual), con un combate nuevo encima. Uno invocado con <code>/summon</code> no cambia.</p>
+<div class="tbl"><table class="stack"><thead><tr><th>Fase</th><th>Vida</th><th>Qué añade</th></tr></thead><tbody>
+<tr><td>Despertar</td><td>100–80 %</td><td>Ruge, te observa 10 s y empieza con embestidas y el rugido aterrador</td></tr>
+<tr><td>Cacería</td><td>80–55 %</td><td>Aliento a distancia, ataques más seguidos, tormentas de energía en la isla</td></tr>
+<tr><td>Corrupción</td><td>55–30 %</td><td>Explosión del End, aliento corrupto, pulso gravitatorio, onda de choque, lluvia de energía y tormenta de partículas; enlaza dos ataques</td></tr>
+<tr><td>Desesperación</td><td>30–10 %</td><td>Menos respiro entre ataques</td></tr>
+<tr><td>Extinción</td><td>10–0 %</td><td>Enlaza tres ataques</td></tr>
+</tbody></table></div>
+<p><b>Todo ataque se avisa al menos un segundo.</b> El rugido baja 8 de cordura y el aliento corrupto intoxica como el pantano: se curan igual. Tras fallar una embestida, tras una combinación o al romperle un cristal queda agotado: vuela lento, suelta chispas y recibe un 50 % más de daño.</p>
+<div class="tbl"><table class="stack"><thead><tr><th>Cristal</th><th>Efecto mientras está vivo y a menos de 48 bloques</th><th>Al romperlos todos</th></tr></thead><tbody>
+<tr><td>Rosa: regeneración</td><td>2 de vida por segundo, con un total de 100 por combate</td><td>No se cura</td></tr>
+<tr><td>Azul: protección</td><td>−15 % de daño (−25 % con dos), 10 s sí y 10 s no</td><td>Recibe el daño completo</td></tr>
+<tr><td>Morado: corrupción</td><td>+20 % a los ataques de energía y aliento</td><td>Daño normal</td></tr>
+<tr><td>Amarillo: energía</td><td>Ataca y vuela algo más rápido, y adelanta la lluvia de energía</td><td>Ritmo normal</td></tr>
+<tr><td>Verde agua: absorción</td><td>Escudo de 12 por cristal, que vuelve a los 30 s</td><td>Sin escudo</td></tr>
+</tbody></table></div>
+<p><b>Cómo aprende.</b> Cada 5 ticks apunta lo que ve de cada jugador (disparos, golpes, curas, perlas, refugio, movimiento y altura) y busca costumbres en los últimos 5 s. Si algo se repite, a los pocos segundos responde, con tres respuestas a la vez como mucho y avisándote en pantalla. Si la respuesta no le sirve, la abandona. Solo sabe lo que ve: no mira el inventario ni a través de las paredes.</p>
+<div class="tbl"><table class="stack"><thead><tr><th>Costumbre</th><th>Respuesta</th><th>Cómo se vence</th></tr></thead><tbody>
+<tr><td>Arco</td><td>Vuelo en serpentina</td><td>Ataca menos de cerca: espera a que se pose</td></tr>
+<tr><td>Ballesta o altura</td><td>Embestida a tu posición de tiro</td><td>Apártate: queda agotado</td></tr>
+<tr><td>Recargar la ballesta</td><td>Embiste justo después del disparo</td><td>Guarda un virote</td></tr>
+<tr><td>Cuerpo a cuerpo, camas</td><td>Ondas de choque y se posa menos</td><td>Salta la onda</td></tr>
+<tr><td>Curarte</td><td>Ataca cuando te ve curarte</td><td>Provócalo y esquiva</td></tr>
+<tr><td>Perlas</td><td>Aliento donde sueles caer</td><td>Cambia de sitio</td></tr>
+<tr><td>Refugio</td><td>Lo rodea y bombardea donde entraste</td><td>Sal por otro lado</td></tr>
+<tr><td>Retirarte</td><td>Lluvia de energía a tu espalda</td><td>Avanza hacia él</td></tr>
+<tr><td>Moverte de lado</td><td>Apunta por delante de ti</td><td>Cambia de dirección</td></tr>
+</tbody></table></div>
+<p>Tiene cuatro personalidades (agresivo, evasivo, territorial y cazador), que se ven en su barra de vida y duran al menos 10 s. <b>Recuerda a los 16 últimos jugadores de un combate a otro</b>, aunque se reinicie el servidor. Su vida y su daño no crecen nunca con lo aprendido.</p>
+<p><b>Recompensas</b>, una vez por victoria y junto al podio:</p>
+<div class="tbl"><table class="stack"><thead><tr><th>Objeto</th><th>Para qué</th></tr></thead><tbody>
+<tr><td>Escama del End (8–12)</td><td>2 + 1 hueso = módulo <em>escamas del End</em>: −6 % de daño de jefes y explosiones por pieza de armadura</td></tr>
+<tr><td>Núcleo dracónico (1)</td><td>+ 2 huesos = módulo <em>dracónico</em>: +20 % de daño cuerpo a cuerpo a los jefes</td></tr>
+<tr><td>Hueso de dragón (5–8)</td><td>Para los dos módulos</td></tr>
+<tr><td>Fragmento corrupto (4–6)</td><td>2 + 6 de cristal + 1 ojo de ender = 2 cristales del End, para volver a llamarlo</td></tr>
+<tr><td>Corazón del dragón (1)</td><td>Devuelve todos los corazones perdidos y da 3 min de fuerza y resistencia</td></tr>
+<tr><td>Trofeo dracónico (1)</td><td>Al usarlo cuenta lo que el dragón recuerda de ti</td></tr>
+</tbody></table></div>
+<p>Cada participante recibe además 60 de experiencia de combate. Se configura en <code>server.json</code> → <code>dragon</code>.</p>
 <h3 style="margin-top:34px">Investiga antes de luchar</h3>
 <p>Cada jefe tiene un documento que explica sus debilidades.</p>
 <div class="tbl"><table class="stack"><thead><tr><th>Documento</th><th>Dónde</th><th>Jefe</th></tr></thead><tbody id="bossdocs"></tbody></table></div>
@@ -283,7 +323,7 @@ footer{color:var(--soft);font-size:14px}
 <p style="font-size:14px;color:var(--soft);margin-top:14px">En <code>config/ultrahardcore/client.json</code>, <code>hud.style = CLASSIC</code> deja el panel completo siempre visible y <code>hud.anchor</code> cambia la esquina de los iconos.</p>
 </div></section>
 
-<footer class="band"><div class="wrap">Ultra Hardcore 0.8.7 · Expansión II «Mundo vivo» y Expansión III «Extinción». Lo que no se ha podido probar aún dentro del juego (conducción, combates con los jefes, animaciones, colores de las estaciones) puede necesitar ajustes.</div></footer>
+<footer class="band"><div class="wrap">Ultra Hardcore 0.9.0 · Expansión II «Mundo vivo» y Expansión III «Extinción». Lo que no se ha podido probar aún dentro del juego (conducción, combates con los jefes, animaciones, colores de las estaciones) puede necesitar ajustes.</div></footer>
 
 <script>
 {
