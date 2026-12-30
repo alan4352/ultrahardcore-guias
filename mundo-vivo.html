@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guía del mundo vivo</title>
-<meta name="description" content="Guía de jugador de Ultra Hardcore 0.8.3: muerte permanente, vehículos, jefes, facciones, estructuras, estaciones, electricidad, lunas de sangre y pantano tóxico.">
+<meta name="description" content="Guía de jugador de Ultra Hardcore 0.8.6: muerte permanente, vehículos, jefes, facciones, estructuras, estaciones, electricidad, lunas de sangre y pantano tóxico.">
 <meta name="claude:search" content="Guía de jugador de las Expansiones II «Mundo vivo» y III «Extinción» del mod Ultra Hardcore para Minecraft: muerte permanente, vehículos con piezas, combustible y mejoras, eras de la extinción, jefes (Coloso, Matriarca, Abisal y Experimento), perfiles de dificultad, mochilas y peso, cocina y conservas, acampada, lesiones, defensas y electricidad, zombis especiales, criaturas y jefes, facciones y supervivientes, estructuras, estaciones, especializaciones y el World Director. Fichas oscuras con buscador, al estilo de una guía de juego.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
@@ -201,7 +201,7 @@ footer{color:var(--soft);font-size:14px}
 
 <section class="band cat" id="enemigos"><div class="wrap">
 <h2>Enemigos con un truco cada uno</h2>
-<p>Cada zombi especial y cada criatura tiene su forma de cazar y su debilidad. Los jefes no salen solos: hay que despertarlos o encontrarlos en su guarida.</p>
+<p>Cada zombi especial y cada criatura tiene su forma de cazar y su debilidad. Los jefes no salen solos: hay que despertarlos o encontrarlos en su guarida.</p><p>La <b>hoja consagrada</b> hace un 60 % más de daño a los zombis especiales y al vampiro; el <b>machete de cazador</b>, al emboscador, al excavador, al horror abisal y a la matriarca.</p>
 <div class="grid" id="g-z"></div>
 <div class="grid" id="g-cr"></div>
 <h3 style="margin-top:34px">Jefes</h3>
@@ -278,9 +278,12 @@ footer{color:var(--soft);font-size:14px}
 <h2>Comandos y teclas</h2>
 <div class="tbl"><table class="stack"><thead><tr><th>Comando o tecla</th><th>Para qué</th></tr></thead><tbody id="cmds"></tbody></table></div>
 <p style="font-size:14px;color:var(--soft);margin-top:14px">Todo se activa, desactiva y ajusta en <code>config/ultrahardcore/server.json</code>: cada sistema tiene su sección.</p>
+<h3 style="margin-top:34px">Cómo leer la pantalla</h3>
+<div class="tbl"><table class="stack"><thead><tr><th>Lo que ves</th><th>Qué significa</th></tr></thead><tbody id="hud"></tbody></table></div>
+<p style="font-size:14px;color:var(--soft);margin-top:14px">En <code>config/ultrahardcore/client.json</code>, <code>hud.style = CLASSIC</code> deja el panel completo siempre visible y <code>hud.anchor</code> cambia la esquina de los iconos.</p>
 </div></section>
 
-<footer class="band"><div class="wrap">Ultra Hardcore 0.8.3 · Expansión II «Mundo vivo» y Expansión III «Extinción». Lo que no se ha podido probar aún dentro del juego (conducción, combates con los jefes, animaciones, colores de las estaciones) puede necesitar ajustes.</div></footer>
+<footer class="band"><div class="wrap">Ultra Hardcore 0.8.6 · Expansión II «Mundo vivo» y Expansión III «Extinción». Lo que no se ha podido probar aún dentro del juego (conducción, combates con los jefes, animaciones, colores de las estaciones) puede necesitar ajustes.</div></footer>
 
 <script>
 {
@@ -377,7 +380,7 @@ cards('g-z',[
 {n:'Zombi blindado',s:'Zombi especial',i:'Bl',c:'#5a6470',l:['Lento, armadura 10, no le afecta el sol'],tip:'Flechas ×0,25 y explosiones ×0,5, pero las hachas le hacen ×1,6.'},
 {n:'Zombi demoledor',s:'Zombi especial',i:'De',c:'#8a5a2c',l:['Rompe muros reforzados y lanza por los aires'],tip:'Proyectiles ×2: mátalo antes de que llegue al muro.'},
 {n:'Zombi tóxico',s:'Zombi especial',i:'Tx',c:'#5a8a2a',l:['Envenena y sube la fiebre','Al morir deja una nube venenosa'],tip:'Fuego ×2. No lo remates cuerpo a cuerpo.'},
-{n:'Zombi acechador',s:'Zombi especial',i:'Ac',c:'#2a2d33',l:['Invisible en la oscuridad a más de 5 bloques','Se abalanza y ralentiza'],tip:'La luz lo delata.'},
+{n:'Zombi acechador',s:'Zombi especial',i:'Ac',c:'#2a2d33',l:['Invisible en la oscuridad a más de 5 bloques','Suena al localizarte y gruñe a 12 bloques, justo antes de embestir','Se abalanza y ralentiza'],tip:'Al oír el gruñido, ilumina: la luz lo delata y lo frena.'},
 {n:'Zombi comandante',s:'Zombi especial',i:'Co',c:'#8f1d1d',l:['Da fuerza y velocidad a los zombis de 16 bloques y les pasa su objetivo'],tip:'Si cae, la tropa se dispersa debilitada.'}]);
 
 cards('g-cr',[
@@ -482,7 +485,16 @@ rows('links',[
 ['El mundo llega al nivel de amenaza 4','Las instalaciones nuevas guardan alijos y jefes'],
 ['Te desconectas en peligro','Tu cuerpo se queda y puede morir sin ti']]);
 
+rows('hud',[
+['Gotas sobre los muslos','Tu agua. Tiemblan cuando queda menos del 20 %'],
+['Franja de tres colores','Tu dieta: proteína, hidratos y fruta o verdura. El grupo que falta parpadea en rojo; el que da ventaja brilla'],
+['Icono con marco rojo','Una lesión, una enfermedad u otro problema. Si parpadea, es grave'],
+['Icono con marco azul o verde','Azul: un aviso, como estar mojado. Verde: un tratamiento o una ventaja activa'],
+['Puntos amarillos','La gravedad del problema, de I a III'],
+['Termómetro, batería o cerebro','Temperatura, cansancio o mente. Solo salen cuando se apartan de lo normal']]);
+
 rows('cmds',[
+['Mantener TAB','Panel completo del HUD: nombre de cada icono, agua, temperatura, cansancio, mente y dieta con sus valores'],
 ['B','Abrir la mochila puesta (agachado: quitártela)'],
 ['K','Pantalla de habilidades, con tu especialización y la estación'],
 ['/uhc weight','Tu carga y tu nivel de sobrecarga'],
@@ -506,7 +518,7 @@ cards('g-fate',[
 {n:'Muerte permanente',s:'Cualquier causa',i:'†',c:'#8f1d1d',l:['Al morir pasas a espectador, y sigues siéndolo al reaparecer, al volver a entrar y al cambiar de dimensión','Ni <code>/gamemode</code> te saca de espectador','En multijugador solo te afecta a ti: el mundo sigue'],tip:'Solo un tótem en la mano puede evitarlo, y no siempre.'},
 {n:'Tótem de la inmortalidad',s:'Cada uso lo hace menos fiable',i:'T',c:'#c8a02a',l:['El primero que usas nunca falla','Después falla más cada vez: 25 % el segundo, 50 % el tercero, 75 % el cuarto y 90 % desde el quinto','Si falla, se rompe y mueres. Solo se intenta uno por muerte','Mientras lo empuñas: debilidad y hambre constante. Guardado no pesa, pero no salva','Quedas con 3 corazones de vida máxima','Cada noche dormida entera devuelve medio corazón, hasta 5','El resto, con manzanas de netherita, hasta los 10'],tip:'Duerme primero hasta los 5 corazones y guarda las manzanas para después. Se desactiva con <code>fate.secondChance</code>.'},
 {n:'Manzana de netherita',s:'Recupera vida máxima',i:'M',c:'#5a4a52',l:['8 bloques de oro alrededor de 1 lingote de netherita','+1 corazón de vida máxima','Si no te falta vida máxima, no se gasta']},
-{n:'Cordura',s:'La barra MENTE',i:'M',c:'#4f8a86',l:['Baja a oscuras, sin dormir y si pasas mucho tiempo solo','Al bajar: sonidos y pasos falsos; luego sombras que se van al acercarte; al final, respiraciones en la nuca','Todo ocurre solo en tu pantalla'],tip:'Descansa quieto en un sitio con techo, luz y sin monstruos cerca. Una mascota también hace compañía.'},
+{n:'Cordura',s:'El icono del cerebro (barra MENTE con TAB)',i:'M',c:'#4f8a86',l:['Baja a oscuras, sin dormir y si pasas mucho tiempo solo','Al bajar: sonidos y pasos falsos; luego sombras que se van al acercarte; al final, respiraciones en la nuca','Todo ocurre solo en tu pantalla'],tip:'Descansa quieto en un sitio con techo, luz y sin monstruos cerca. Una mascota también hace compañía.'},
 {n:'Legado',s:'Habilidad única',i:'Le',c:'#c8a02a',l:['Conservas todas las habilidades al morir','Pide nivel 5 en Resistencia, Supervivencia, Combate, Medicina y Exploración','No gasta puntos']},
 {n:'Luna de sangre',s:'Cada 10-16 noches',i:'L',c:'#a01020',l:['Se avisa en el chat desde 5 noches antes','No se puede dormir','Mata 15 monstruos o pierdes 1 corazón de vida máxima al amanecer','Salen vampiros'],tip:'Si vas a estar ausente, desconéctate antes de que empiece: hacerlo después no te libra.'},
 {n:'El Pacto',s:'Solo sin muerte permanente',i:'P',c:'#5a3a7a',l:['Con nivel 100, agachado y con la mano vacía, usa una mesa de encantamientos dos veces','Pierdes todos los niveles y conservas el inventario al morir','Nunca vuelves a pasar del nivel 29'],tip:'No se puede deshacer: haz antes tus encantamientos de nivel 30.'},
