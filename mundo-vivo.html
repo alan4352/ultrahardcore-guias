@@ -306,6 +306,19 @@ footer{color:var(--soft);font-size:14px}
 <tr><td>Robar</td><td>Agachado, mano vacía y por la espalda. Con testigos de su facción, te atacan</td></tr>
 </tbody></table></div></div>
 </div>
+<h3 style="margin-top:34px" id="vecinos">Vecinos en tu base (0.13.0)</h3>
+<p>Un superviviente que te aprecie puede quedarse a vivir contigo. Junto a tu cama, agáchate y usa el silbato con él.</p>
+<div class="tbl"><table class="stack"><thead><tr><th>Qué</th><th>Cómo funciona</th></tr></thead><tbody>
+<tr><td>Lo que necesita</td><td>Una cama libre a menos de 24 bloques de la tuya, con luz y techo, y un barril o nevera a 6 bloques o menos de su cama</td></tr>
+<tr><td>Comida</td><td>Cada día gasta 5 puntos de alimento de ese barril. Los cofres no los toca. También puedes darle de comer agachado</td></tr>
+<tr><td>Lo que aporta</td><td>Cada día deja en el barril algo de su oficio, el doble con 80 o más de ánimo</td></tr>
+<tr><td>Agricultor</td><td>Recoge los cultivos maduros a 16 bloques de su cama y los vuelve a plantar</td></tr>
+<tr><td>Médico y mecánico</td><td>Te curan o te reparan gratis una vez al día. El médico cura además a otro vecino</td></tr>
+<tr><td>Soldado y cazador</td><td>Hacen guardia de noche. Los demás duermen</td></tr>
+<tr><td>Ánimo</td><td>Baja si le falta comida, cama, luz, techo o medicina. A 0 se marcha: sin comer, al tercer día</td></tr>
+<tr><td>Cómo está</td><td>Habla con tu vecino, agachado y con la mano vacía, o usa <code>/uhc neighbors</code></td></tr>
+<tr><td>Si muere</td><td>No vuelve. Protégelo como protegerías tu cama</td></tr>
+</tbody></table></div>
 <div class="grid" id="g-npc"></div>
 </div></section>
 
@@ -412,7 +425,7 @@ footer{color:var(--soft);font-size:14px}
 <p style="font-size:14px;color:var(--soft);margin-top:14px">En <code>config/ultrahardcore/client.json</code>, <code>hud.style = CLASSIC</code> deja el panel completo siempre visible y <code>hud.anchor</code> cambia la esquina de los iconos.</p>
 </div></section>
 
-<footer class="band"><div class="wrap">Ultra Hardcore 0.12.1 · Expansión II «Mundo vivo» y Expansión III «Extinción». Lo que no se ha podido probar aún dentro del juego (conducción, combates con los jefes, animaciones, colores de las estaciones) puede necesitar ajustes.</div></footer>
+<footer class="band"><div class="wrap">Ultra Hardcore 0.13.1 · Expansión II «Mundo vivo» y Expansión III «Extinción». Lo que no se ha podido probar aún dentro del juego (conducción, combates con los jefes, animaciones, colores de las estaciones) puede necesitar ajustes.</div></footer>
 
 <script>
 {
@@ -473,6 +486,11 @@ cards('g-def',[
 {n:'Barricada y tablones reforzados',s:'Madera para cerrar huecos',i:'B',c:'#7a5a36',l:['Lo reforzado tarda el triple en romperse','Arde mucho menos que la madera normal']},
 {n:'Puerta reforzada',s:'Mecánica',i:'P',c:'#6b4a2a',l:['La abres tú; los monstruos no la tratan como puerta de madera']},
 {n:'Vidrio blindado',s:'Ventana',i:'V',c:'#3a7a9a',l:['Solo la rompen los monstruos fuertes','Aguanta desastres; las arañas no trepan por él']},
+{n:'Piezas de tablones reforzados',s:'0.13.1 · Escaleras, losa, valla, puerta de valla y trampilla',i:'V',c:'#7a5a36',l:['Aguantan lo mismo que los tablones reforzados','Valla: 4 tablones reforzados + 2 pepitas de hierro → 3','Trampilla: 3 tablones reforzados + 3 lingotes de hierro → 2; se abre a mano']},
+{n:'Ladrillos y baldosas reforzados',s:'0.13.1 · Escaleras, losas, muros y pilar',i:'B',c:'#6b6a72',l:['Ningún monstruo los rompe a golpes y resisten los desastres','Las arañas no trepan por ellos','4 ladrillos reforzados → 4 baldosas; en el cortapiedras sale todo','Pícalos con pico de hierro o mejor']},
+{n:'Hormigón armado',s:'0.13.1 · Bloque, escaleras, losa y muro',i:'H',c:'#8c8b86',l:['4 de grava + 2 de arena + 2 lingotes de hierro + 1 bola de arcilla → 6','Más barato que el ladrillo; solo lo rompen caudillos y devastadores, y despacio','Resiste los desastres']},
+{n:'Valla metálica',s:'0.13.1 · Con su puerta',i:'M',c:'#6a7078',l:['Ves lo que hay fuera y ningún monstruo la rompe','4 lingotes + 2 pepitas de hierro → 6','La puerta se abre a mano: ciérrala']},
+{n:'Panel de vidrio blindado',s:'0.13.1 · Ventana fina',i:'P',c:'#3a7a9a',l:['6 vidrios blindados → 16 paneles','Igual de resistente que el bloque']},
 {n:'Alambre de púas',s:'Trampa',i:'A',c:'#6b6a72',l:['Frena y hiere a quien se mueve dentro']},
 {n:'Trampa de pinchos',s:'Trampa',i:'T',c:'#8a2a22',l:['Daño al pisarla, más si caen encima','Agachado no te hace nada']},
 {n:'Cepo',s:'Trampa',i:'C',c:'#5a4a3a',l:['Atrapa, hiere y lesiona una pierna','Clic derecho para rearmarlo']},
@@ -630,6 +648,7 @@ rows('cmds',[
 ['/uhc weight','Tu carga y tu nivel de sobrecarga'],
 ['/uhc faction','Territorio en el que estás y tu reputación con cada facción'],
 ['/uhc faction visit [jugador]','Administrador: fuerza una visita de supervivientes a su base'],
+['/uhc neighbors','Ánimo, comida y necesidades de tus vecinos'],
 ['/uhc region','Peligro, historial, actividad, recursos y dueño de la región'],
 ['/uhc colony','Administrador: la colonia que manda donde estás (población, nido, genes, vecinas y lo que sabe)'],
 ['/uhc mind','Administrador: qué piensa el enemigo al que miras (carácter, estado, grupo y papel)'],
