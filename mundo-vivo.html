@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guía del mundo vivo</title>
-<meta name="description" content="Guía de jugador de Ultra Hardcore 0.9.0: muerte permanente, vehículos, jefes, el dragón que aprende, facciones, estructuras, estaciones, electricidad, lunas de sangre y pantano tóxico.">
+<meta name="description" content="Guía de jugador de Ultra Hardcore 0.12.1: muerte permanente, vehículos, jefes, el dragón que aprende, colonias de enemigos, expediciones, crisis, facciones y visitas, estructuras, estaciones, electricidad, lunas de sangre y pantano tóxico.">
 <meta name="claude:search" content="Guía de jugador de las Expansiones II «Mundo vivo» y III «Extinción» del mod Ultra Hardcore para Minecraft: muerte permanente, vehículos con piezas, combustible y mejoras, eras de la extinción, jefes (Coloso, Matriarca, Abisal y Experimento), perfiles de dificultad, mochilas y peso, cocina y conservas, acampada, lesiones, defensas y electricidad, zombis especiales, criaturas y jefes, facciones y supervivientes, estructuras, estaciones, especializaciones y el World Director. Fichas oscuras con buscador, al estilo de una guía de juego.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
@@ -82,7 +82,7 @@ footer{color:var(--soft);font-size:14px}
 </header>
 
 <nav aria-label="Secciones"><div class="wrap">
-<div class="scroll"><a href="#muerte">Una vida</a><a href="#vehiculos">Vehículos</a><a href="#extincion">Extinción</a><a href="#expedicion">Expediciones</a><a href="#lesiones">Lesiones</a><a href="#defensas">Defensas</a><a href="#electricidad">Electricidad</a><a href="#enemigos">Enemigos y jefes</a><a href="#facciones">Facciones</a><a href="#estructuras">Estructuras</a><a href="#estaciones">Estaciones</a><a href="#especializaciones">Especializaciones</a><a href="#mundo">Mundo vivo</a><a href="#comandos">Comandos</a></div>
+<div class="scroll"><a href="#supervivencia">Supervivencia extrema</a><a href="#muerte">Una vida</a><a href="#vehiculos">Vehículos</a><a href="#extincion">Extinción</a><a href="#expedicion">Expediciones</a><a href="#lesiones">Lesiones</a><a href="#defensas">Defensas</a><a href="#electricidad">Electricidad</a><a href="#enemigos">Enemigos y jefes</a><a href="#facciones">Facciones</a><a href="#estructuras">Estructuras</a><a href="#estaciones">Estaciones</a><a href="#especializaciones">Especializaciones</a><a href="#mundo">Mundo vivo</a><a href="#comandos">Comandos</a></div>
 <input id="q" type="search" placeholder="Buscar objeto, enemigo o sistema" aria-label="Buscar objeto, enemigo o sistema">
 </div></nav>
 
@@ -173,6 +173,7 @@ footer{color:var(--soft);font-size:14px}
 <h3 style="margin-top:34px">Cocina y conservas</h3>
 <p>Los alimentos nuevos usan los mismos nutrientes, deterioro y riesgo de siempre. La diferencia está en cuánto aguantan en la mochila.</p>
 <div id="food"></div>
+<p>La comida básica alimenta menos: la zanahoria recupera 2 de hambre (antes 3), el pan 3 (antes 5) y la zanahoria dorada 4 (antes 6), y las tres dan mucha menos saturación.</p>
 <div class="grid" id="g-camp"></div>
 </div></section>
 
@@ -204,6 +205,42 @@ footer{color:var(--soft);font-size:14px}
 <p>Cada zombi especial y cada criatura tiene su forma de cazar y su debilidad. Los jefes no salen solos: hay que despertarlos o encontrarlos en su guarida.</p><p>La <b>hoja consagrada</b> hace un 60 % más de daño a los zombis especiales y al vampiro; el <b>machete de cazador</b>, al emboscador, al excavador, al horror abisal y a la matriarca.</p>
 <div class="grid" id="g-z"></div>
 <div class="grid" id="g-cr"></div>
+<h3 style="margin-top:34px" id="mentes">Enemigos que piensan (0.10.0)</h3>
+<p>No tienen más vida, ni pegan más, ni corren más: deciden mejor. Y no hacen trampas: si no te ven, no te oyen y no te huelen, no saben dónde estás.</p>
+<div class="tbl"><table class="stack"><thead><tr><th>Qué hacen</th><th>Cómo lo aprovechas</th></tr></thead><tbody>
+<tr><td><b>Oyen</b> pasos, caídas, bloques, cofres, disparos, comidas y explosiones</td><td>Agachado no suenan tus pasos. Cada bloque macizo entre vosotros apaga el ruido, y una explosión lejana los atrae hacia ella</td></tr>
+<tr><td><b>Ven</b> peor lo que está quieto, bajo la lluvia o a su espalda</td><td>Acércate por detrás. En una loma, a oscuras, tu silueta se nota más</td></tr>
+<tr><td><b>Siguen rastros:</b> las bestias el tuyo, los no muertos el de tu sangre</td><td>Véndate y cruza agua para cortar el rastro. La lluvia lo borra antes</td></tr>
+<tr><td><b>Te buscan</b> donde te vieron por última vez y hacia donde ibas</td><td>Cambia de dirección en cuanto dejen de verte. También miran en puertas y por donde ya se escapó alguien</td></tr>
+<tr><td><b>Van en grupo</b> con un jefe: te rodean, asedian, distraen por un lado y se cuelan por otro</td><td>Mata al jefe: los demás dudan 3 segundos antes de elegir a otro. Un aviso en pantalla te dice si intentan rodearte, asediarte o se reagrupan</td></tr>
+<tr><td><b>Huyen</b> malheridos algunos, y vuelven acompañados</td><td>Remátalos o prepárate. No se curan al huir y nadie lo hace más de dos veces</td></tr>
+<tr><td><b>Aprenden</b> también si usas espada, explosivos o te atrincheras</td><td>Varía. El que lo sufre tarda 5 segundos en poder contarlo: si muere antes, los demás no se enteran</td></tr>
+</tbody></table></div>
+<h3 style="margin-top:34px">Cada uno tiene su carácter</h3>
+<p>Dos enemigos iguales por fuera no se comportan igual, y cada uno conserva su carácter toda la vida.</p>
+<div class="tbl"><table class="stack"><thead><tr><th>Carácter</th><th>Cómo se nota</th></tr></thead><tbody>
+<tr><td>Agresivo</td><td>Presiona sin cubrirse ni esperar. El más común entre los zombis</td></tr>
+<tr><td>Prudente</td><td>Si lleva las de perder, espera a los suyos</td></tr>
+<tr><td>Táctico</td><td>Busca tu espalda y se cubre aunque no te conozca</td></tr>
+<tr><td>Rastreador</td><td>Te busca durante mucho más tiempo</td></tr>
+<tr><td>Territorial</td><td>Deja de perseguirte si te alejas de su sitio</td></tr>
+<tr><td>Oportunista</td><td>Merodea hasta que comes, te curas o miras a otro lado</td></tr>
+<tr><td>Cobarde</td><td>Huye pronto. Nunca es un zombi</td></tr>
+<tr><td>Adaptable</td><td>Responde antes y mejor a tus trucos</td></tr>
+</tbody></table></div>
+<p>Además, los <b>arqueros</b> se cubren y no disparan si uno de los suyos está en medio; los <b>creepers</b> evitan que los veas venir y no explotan contra un escudo, y los <b>endermen</b> se apartan si les pegas desde un sitio al que no llegan.</p>
+<h3 style="margin-top:34px" id="colonias">Colonias (0.11.0)</h3>
+<p>No muertos, arañas y saqueadores se organizan en colonias que comen, crecen, se pelean y se mudan aunque tú no estés. No aparecen más enemigos que antes: los que ya salían en su territorio son su gente. Al entrar en él verás un aviso en pantalla.</p>
+<div class="tbl"><table class="stack"><thead><tr><th>Qué hacen</th><th>Cómo lo aprovechas</th></tr></thead><tbody>
+<tr><td><b>Levantan un nido</b> bloque a bloque: huesos, telarañas o vallas alrededor de un corazón</td><td>Rompe el corazón: suelta sus reservas, la colonia pierde gente y puede marcharse</td></tr>
+<tr><td><b>Tienen jefe</b> y funciones: explorador, cazador, guardián, defensor, apoyo, especialista y obrero</td><td>Mata al jefe: medio día sin crecer hasta que eligen a otro</td></tr>
+<tr><td><b>Recuerdan</b> dónde te vieron, qué puerta usas, tus trampas y a qué horas estás</td><td>Solo cuenta si quien lo vio vuelve a casa. Mata al testigo antes, o usa otra puerta</td></tr>
+<tr><td><b>Organizan ataques</b> con lo que saben: exploran, asaltan, distraen o te esperan escondidos</td><td>Un aviso te dice que se han puesto en marcha, no a qué vienen. Los primeros días solo miran</td></tr>
+<tr><td><b>Evolucionan:</b> cada generación se parece a los que sobreviven. Si abusas del arco, nacen temiéndolo</td><td>Cambia de arma: lo que dejan de ver, lo olvidan. Nunca ganan vida ni daño</td></tr>
+<tr><td><b>Fingen huir</b> los grupos bien mandados, para llevarte adonde esperan los demás</td><td>No persigas a quien retrocede estando sano</td></tr>
+<tr><td><b>Se alían o guerrean</b> con las vecinas, y se mudan si pasan hambre, hay un incendio o les va mal</td><td>Déjalas pelear entre ellas. Si castigas mucho a dos a la vez, se unirán contra ti</td></tr>
+</tbody></table></div>
+<p>Donde acabas con una colonia asentada aparecen muchos menos de los suyos durante cinco días.</p>
 <h3 style="margin-top:34px">Jefes</h3>
 <p>Los cuatro anuncian sus ataques peligrosos con una preparación visible. Tras un ataque fuerte, o cuando les rompes una defensa, quedan aturdidos: no se mueven ni atacan, y reciben ×1,5 de daño. Al cambiar de fase se quedan quietos 1,5 s rugiendo.</p>
 <div class="grid" id="g-boss"></div>
@@ -264,6 +301,8 @@ footer{color:var(--soft);font-size:14px}
 <tr><td>Hablar, curarte o reparar</td><td>Agachado y de frente</td></tr>
 <tr><td>Un encargo</td><td>Al hablar: traer objetos, matar monstruos cerca o, si está enfermo, una medicina. Caduca a los 3 días</td></tr>
 <tr><td>Que te sigan</td><td>Silbato (3 pepitas de hierro y una cuerda): como mucho 3, si te aprecian</td></tr>
+<tr><td>Que te visiten</td><td>De día, si estás cerca de tu cama y alguna facción no desconfía de ti, llegan de 1 a 3 cada día y medio más o menos. Los que te aprecian entran, traen un regalo y pueden pasar la noche. Se quedan unos 5 minutos</td></tr>
+<tr><td>Invitar a una visita</td><td>Agachado y con comida en la mano: una vez a cada uno, sube la reputación</td></tr>
 <tr><td>Robar</td><td>Agachado, mano vacía y por la espalda. Con testigos de su facción, te atacan</td></tr>
 </tbody></table></div></div>
 </div>
@@ -314,6 +353,56 @@ footer{color:var(--soft);font-size:14px}
 <div class="tbl"><table class="stack"><thead><tr><th>Cuando…</th><th>…pasa esto</th></tr></thead><tbody id="links"></tbody></table></div>
 </div></section>
 
+<section class="band cat" id="supervivencia"><div class="wrap">
+<h2>Salir es fácil; volver, no tanto</h2>
+<p>La 0.12.0 cambia cómo peleas, cómo te preparas y qué puede pasar mientras estás fuera. Nada de esto sube niveles: cuenta lo que haces y lo que llevas.</p>
+<h3 style="margin-top:34px">Pelear mejor</h3>
+<div class="tbl"><table class="stack"><thead><tr><th>Acción</th><th>Cómo</th><th>Qué ganas</th></tr></thead><tbody>
+<tr><td>Esquivar</td><td>Tecla <b>R</b> y una dirección</td><td>Un instante sin recibir golpes. Cansa, y sin aliento no puedes</td></tr>
+<tr><td>Parar</td><td>Alza el escudo justo antes del golpe</td><td>El enemigo queda aturdido y recibe más daño</td></tr>
+<tr><td>Golpe fuerte</td><td>Agachado y con el golpe cargado, con un arma de 3 o más de daño</td><td>Más daño, pero quedas abierto un momento</td></tr>
+<tr><td>Elegir arma</td><td>Mira su descripción</td><td>Filo, punta y contundencia rinden distinto según la armadura</td></tr>
+<tr><td>Reparar</td><td>Antes del 25 % de durabilidad</td><td>Un equipo descuidado pega y protege menos</td></tr>
+</tbody></table></div>
+<h3 style="margin-top:34px">De expedición</h3>
+<p>Empieza sola a 400 bloques de tu cama (o del punto de aparición) y acaba al volver. Al salir te avisa de lo que falta; míralo antes con <code>/uhc expedition</code>. A partir del minuto 5 puede haber encuentros.</p>
+<div class="tbl"><table class="stack"><thead><tr><th>Encuentro</th><th>Qué hacer</th></tr></thead><tbody>
+<tr><td>Mochila perdida</td><td>Sigue el humo. A veces la vigila un custodio: acércate por su espalda</td></tr>
+<tr><td>Manada que te sigue</td><td>No corras ni te quedes con poca vida. Una antorcha en la mano, el fuego o una bengala la alejan</td></tr>
+<tr><td>Rebaño en estampida</td><td>Huye de algo: si hay una colonia cerca, el aviso dice hacia dónde</td></tr>
+<tr><td>Explorador caído</td><td>Lleva sus botas, gastadas, y su diario</td></tr>
+</tbody></table></div>
+<h3 style="margin-top:34px">Lugares y criaturas nuevas</h3>
+<div class="tbl"><table class="stack"><thead><tr><th>Qué</th><th>Cómo superarlo</th></tr></thead><tbody>
+<tr><td>Torre de vigilancia</td><td>La escala de dentro está rota: sube por fuera desde el primer piso o pon tus bloques</td></tr>
+<tr><td>Campamento perdido</td><td>Mira al suelo, hay cepos. El diario cuenta dónde está el escondite</td></tr>
+<tr><td>Refugio derrumbado</td><td>Cava la grava de la entrada o bucea por la cisterna. Un custodio guarda la despensa</td></tr>
+<tr><td>Santuario del vacío (End)</td><td>La galería protege de las tormentas. Bajo el suelo hay una cripta</td></tr>
+<tr><td>Custodio</td><td>Avisa unos 3 segundos antes de atacar, no ve por la espalda y no se aleja de su puesto. Usa el hacha</td></tr>
+<tr><td>Arrastrador</td><td>Ríos y pantanos, de noche: delatan las burbujas. Si te agarra, golpéalo fuerte. En tierra es torpe</td></tr>
+<tr><td>Eco del vacío</td><td>Solo se mueve si no lo miras. Justo después de pegar queda abierto</td></tr>
+</tbody></table></div>
+<h3 style="margin-top:34px">Crisis de una región</h3>
+<p>Durante un día cambia una región entera de 512 × 512 bloques. Consúltalas con <code>/uhc crisis</code>.</p>
+<div class="tbl"><table class="stack"><thead><tr><th>Crisis</th><th>Qué pasa</th><th>Qué hacer</th></tr></thead><tbody>
+<tr><td>Plaga de los campos</td><td>Cultivos y bayas casi no crecen; no vuelven los animales</td><td>Tira de reservas o busca en otra región. Criar sigue funcionando</td></tr>
+<tr><td>Gran cacería</td><td>De noche salen manadas y merodeadores</td><td>Duerme bajo techo</td></tr>
+<tr><td>Éxodo</td><td>Las colonias se marchan</td><td>Aprovecha la calma: se instalarán en otra parte</td></tr>
+<tr><td>Miasma</td><td>Las tierras bajas contaminan</td><td>Máscara, estación de descontaminación o subir a lo alto</td></tr>
+<tr><td>Tormenta del vacío (End)</td><td>Las rachas levantan a quien está al descubierto</td><td>Tienes 20 segundos para buscar techo</td></tr>
+</tbody></table></div>
+<h3 style="margin-top:34px">El Heraldo del vacío</h3>
+<p>Espera en los santuarios de las islas exteriores del End. Las flechas le hacen mucho menos daño mientras está en guardia.</p>
+<div class="tbl"><table class="stack"><thead><tr><th>Vida</th><th>Qué hace</th><th>Cómo responder</th></tr></thead><tbody>
+<tr><td>100–66 %</td><td>Se detiene, marca una línea y embiste</td><td>Apártate cuando salga, o para el golpe con el escudo: queda abierto unos 2 segundos</td></tr>
+<tr><td>66–33 %</td><td>Inversión: levanta a quien no esté junto a un ancla iluminada</td><td>Ponte a menos de 5 bloques de una. Cada vez se apaga una; una perla de ender la recarga</td></tr>
+<tr><td>33–0 %</td><td>Todo más seguido, y llama ecos</td><td>No los pierdas de vista</td></tr>
+</tbody></table></div>
+<p>Si esquivas mucho, retrasa la embestida. Suelta el <b>corazón del vacío</b>: con 2 perlas de ender y 4 lingotes de oro da dos <b>anclas de regreso</b>, que te llevan a casa si mantienes pulsado 8 segundos sin que te golpeen, y te dejan agotado.</p>
+<h3 style="margin-top:34px">Tu registro</h3>
+<p>El <b>diario de supervivencia</b> (libro, carbón vegetal y cuero) o <code>/uhc record</code> guardan tiempo vivido, enemigos, jefes, lugares, hallazgos, sucesos, heridas y muertes. Sobrevive a tu muerte y no da ventajas.</p>
+</div></section>
+
 <section class="band cat" id="comandos"><div class="wrap">
 <h2>Comandos y teclas</h2>
 <div class="tbl"><table class="stack"><thead><tr><th>Comando o tecla</th><th>Para qué</th></tr></thead><tbody id="cmds"></tbody></table></div>
@@ -323,7 +412,7 @@ footer{color:var(--soft);font-size:14px}
 <p style="font-size:14px;color:var(--soft);margin-top:14px">En <code>config/ultrahardcore/client.json</code>, <code>hud.style = CLASSIC</code> deja el panel completo siempre visible y <code>hud.anchor</code> cambia la esquina de los iconos.</p>
 </div></section>
 
-<footer class="band"><div class="wrap">Ultra Hardcore 0.9.0 · Expansión II «Mundo vivo» y Expansión III «Extinción». Lo que no se ha podido probar aún dentro del juego (conducción, combates con los jefes, animaciones, colores de las estaciones) puede necesitar ajustes.</div></footer>
+<footer class="band"><div class="wrap">Ultra Hardcore 0.12.1 · Expansión II «Mundo vivo» y Expansión III «Extinción». Lo que no se ha podido probar aún dentro del juego (conducción, combates con los jefes, animaciones, colores de las estaciones) puede necesitar ajustes.</div></footer>
 
 <script>
 {
@@ -540,7 +629,10 @@ rows('cmds',[
 ['K','Pantalla de habilidades, con tu especialización y la estación'],
 ['/uhc weight','Tu carga y tu nivel de sobrecarga'],
 ['/uhc faction','Territorio en el que estás y tu reputación con cada facción'],
+['/uhc faction visit [jugador]','Administrador: fuerza una visita de supervivientes a su base'],
 ['/uhc region','Peligro, historial, actividad, recursos y dueño de la región'],
+['/uhc colony','Administrador: la colonia que manda donde estás (población, nido, genes, vecinas y lo que sabe)'],
+['/uhc mind','Administrador: qué piensa el enemigo al que miras (carácter, estado, grupo y papel)'],
 ['/uhc places','Los lugares recordados más cercanos y su estado'],
 ['/uhc season','Estación y día de la estación'],
 ['/uhc spec','Tu especialización y su rango'],
@@ -561,7 +653,9 @@ cards('g-fate',[
 {n:'Manzana de netherita',s:'Recupera vida máxima',i:'M',c:'#5a4a52',l:['8 bloques de oro alrededor de 1 lingote de netherita','+1 corazón de vida máxima','Si no te falta vida máxima, no se gasta']},
 {n:'Cordura',s:'El icono del cerebro (barra MENTE con TAB)',i:'M',c:'#4f8a86',l:['Baja a oscuras, sin dormir y si pasas mucho tiempo solo','Al bajar: sonidos y pasos falsos; luego sombras que se van al acercarte; al final, respiraciones en la nuca','Todo ocurre solo en tu pantalla'],tip:'Descansa quieto en un sitio con techo, luz y sin monstruos cerca. Una mascota también hace compañía.'},
 {n:'Legado',s:'Habilidad única',i:'Le',c:'#c8a02a',l:['Conservas todas las habilidades al morir','Pide nivel 5 en Resistencia, Supervivencia, Combate, Medicina y Exploración','No gasta puntos']},
-{n:'Luna de sangre',s:'Cada 10-16 noches',i:'L',c:'#a01020',l:['Se avisa en el chat desde 5 noches antes','No se puede dormir','Mata 15 monstruos o pierdes 1 corazón de vida máxima al amanecer','Salen vampiros'],tip:'Si vas a estar ausente, desconéctate antes de que empiece: hacerlo después no te libra.'},
+{n:'Exploración',s:'Rama de habilidades',i:'Ex',c:'#5f7a3a',l:['Cada zona nueva de 64×64 bloques da 3 de experiencia a pie, y 1 en vehículo, montura o élitros','Las cuevas cuentan aparte de la superficie','Cada estructura nueva da 15','Por terreno conocido solo ganas 1 cada 30 s'],tip:'Cada pieza de la armadura de explorador da un 10 % más.'},
+{n:'Armaduras especiales',s:'Se pueden encantar',i:'A',c:'#5a3a7a',l:['Explorador, médica, cazador, expedición y superviviente','Aceptan los encantamientos de armadura en la mesa y en el yunque']},
+{n:'Luna de sangre',s:'Cada 10-16 noches',i:'L',c:'#a01020',l:['Se avisa en el chat desde 5 noches antes','No se puede dormir','Mata 15 monstruos o pierdes 1 corazón de vida máxima al amanecer','Salen vampiros','Salen creepers eléctricos','El agua no frena a los creepers, y rompen piedra, losas de piedra y ladrillos de piedra'],tip:'Protege la base con obsidiana o materiales más duros que la piedra. Si vas a estar ausente, desconéctate antes de que empiece: hacerlo después no te libra.'},
 {n:'El Pacto',s:'Solo sin muerte permanente',i:'P',c:'#5a3a7a',l:['Con nivel 100, agachado y con la mano vacía, usa una mesa de encantamientos dos veces','Pierdes todos los niveles y conservas el inventario al morir','Nunca vuelves a pasar del nivel 29'],tip:'No se puede deshacer: haz antes tus encantamientos de nivel 30.'},
 {n:'Desconectarse en peligro',s:'Tu cuerpo se queda',i:'C',c:'#4f5a6a',l:['Tu cuerpo se queda 30 s en el mundo, con tu vida y tu armadura, pero sin objetos','Los monstruos que te atacaban siguen con él, y los cercanos acuden','Si lo matan, mueres: al volver caes donde cayó el cuerpo','Si aguanta, vuelves con la vida que le quedaba'],tip:'Si el servidor se cae, nunca mueres por eso: vuelves con la última vida registrada.'},
 {n:'Un personaje nuevo',s:'Solo administración',i:'N',c:'#3f6b33',l:['<code>/uhc fate newlife</code>: empiezas de cero, con el inventario vacío y en el punto de aparición','<code>/uhc fate revive</code>: devuelve al mismo personaje, para corregir errores','Los dos quedan en el historial']}]);
